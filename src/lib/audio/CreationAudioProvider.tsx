@@ -9,6 +9,16 @@ import {
 } from 'react'
 import { creationAudio } from './creationAudio'
 
+/** The controls need only this much of an engine. */
+export interface AudioEngine {
+  init: () => Promise<boolean>
+  start: (day?: number) => void
+  stop: () => void
+  setMusicVolume: (value: number) => void
+  setAmbientVolume: (value: number) => void
+  setMuted: (muted: boolean) => void
+}
+
 interface CreationAudioValue {
   enabled: boolean
   music: number
@@ -28,7 +38,14 @@ const Ctx = createContext<CreationAudioValue | null>(null)
  * Two independent buses (music, environment) behind one mute. Sound only
  * begins after the visitor's gesture — the opening offers it explicitly.
  */
-export function CreationAudioProvider({ children }: { children: ReactNode }) {
+export function CreationAudioProvider({
+  children,
+  engine = creationAudio,
+}: {
+  children: ReactNode
+  /** The engine to drive. The Creation uses the default; the garden passes its own. */
+  engine?: AudioEngine
+}) {
   const [enabled, setEnabled] = useState(false)
   const [music, setMusicState] = useState(0.5)
   const [ambient, setAmbientState] = useState(0.55)
@@ -36,41 +53,50 @@ export function CreationAudioProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     return () => {
-      creationAudio.stop()
+      engine.stop()
     }
-  }, [])
+  }, [engine])
 
   const start = useCallback(async () => {
-    const ok = await creationAudio.init()
+    const ok = await engine.init()
     if (!ok) return
-    creationAudio.start(0)
+    engine.start(0)
     setEnabled(true)
-  }, [])
+  }, [engine])
 
   const stop = useCallback(() => {
-    creationAudio.stop()
+    engine.stop()
     setEnabled(false)
-  }, [])
+  }, [engine])
 
   const toggle = useCallback(() => {
     if (enabled) stop()
     else void start()
   }, [enabled, start, stop])
 
-  const setMusic = useCallback((value: number) => {
-    setMusicState(value)
-    creationAudio.setMusicVolume(value)
-  }, [])
+  const setMusic = useCallback(
+    (value: number) => {
+      setMusicState(value)
+      engine.setMusicVolume(value)
+    },
+    [engine],
+  )
 
-  const setAmbient = useCallback((value: number) => {
-    setAmbientState(value)
-    creationAudio.setAmbientVolume(value)
-  }, [])
+  const setAmbient = useCallback(
+    (value: number) => {
+      setAmbientState(value)
+      engine.setAmbientVolume(value)
+    },
+    [engine],
+  )
 
-  const setMuted = useCallback((value: boolean) => {
-    setMutedState(value)
-    creationAudio.setMuted(value)
-  }, [])
+  const setMuted = useCallback(
+    (value: boolean) => {
+      setMutedState(value)
+      engine.setMuted(value)
+    },
+    [engine],
+  )
 
   const value = useMemo<CreationAudioValue>(
     () => ({ enabled, music, ambient, muted, start, stop, toggle, setMusic, setAmbient, setMuted }),

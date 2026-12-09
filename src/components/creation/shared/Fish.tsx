@@ -28,10 +28,10 @@ export function Fish({
     geo.rotateZ(Math.PI / 2)
     const mat = new THREE.MeshStandardMaterial({
       color,
-      roughness: 0.45,
-      metalness: 0.35,
-      emissive: '#1a3230',
-      emissiveIntensity: 0.4,
+      roughness: 0.4,
+      metalness: 0.25,
+      emissive: '#5d7d75',
+      emissiveIntensity: 0.75,
     })
     const list = Array.from({ length: count }, () => ({
       offset: Math.random() * Math.PI * 2,

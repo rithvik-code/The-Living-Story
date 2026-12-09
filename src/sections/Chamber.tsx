@@ -99,9 +99,15 @@ export function Chamber() {
               The story has a room. <span className="gold-text">The story comes next.</span>
             </p>
           </div>
-          <span className="label" style={{ whiteSpace: 'nowrap' }}>
-            Next · Part Two
-          </span>
+          <a
+            className="cta"
+            href="#genesis"
+            style={{ whiteSpace: 'nowrap' }}
+            data-cursor="Enter the Creation"
+          >
+            <span className="cta__dot" aria-hidden="true" />
+            Enter the Creation
+          </a>
         </Reveal>
       </div>
     </section>

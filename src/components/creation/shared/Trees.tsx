@@ -11,6 +11,10 @@ interface TreesProps {
   trunk?: string
   canopy?: string
   seed?: number
+  /** Size of the crown relative to the trunk (1 = the Part Two look). */
+  crownScale?: number
+  /** Keep trees out of a clearing: return true to skip a position. */
+  avoid?: (x: number, z: number) => boolean
 }
 
 /**
@@ -26,15 +30,19 @@ export function Trees({
   trunk = '#4a3524',
   canopy = '#4f6b38',
   seed = 7,
+  crownScale = 1,
+  avoid,
 }: TreesProps) {
   const trunks = useRef<THREE.InstancedMesh>(null)
   const crowns = useRef<THREE.InstancedMesh>(null)
 
   const geometry = useMemo(() => {
-    const trunkGeo = new THREE.CylinderGeometry(0.16, 0.3, 2.2, 5)
-    trunkGeo.translate(0, 1.1, 0)
-    const crownGeo = new THREE.ConeGeometry(1.5, 4.6, 6)
-    crownGeo.translate(0, 2.3, 0)
+    const trunkGeo = new THREE.CylinderGeometry(0.14, 0.28, 2.4, 5)
+    trunkGeo.translate(0, 1.2, 0)
+    // Broad, low-poly crowns rather than cones: a forest, not a nativity scene.
+    const crownGeo = new THREE.IcosahedronGeometry(1.75, 1)
+    crownGeo.scale(1, 0.82, 1)
+    crownGeo.translate(0, 4.1, 0)
     return { trunkGeo, crownGeo }
   }, [])
 
@@ -54,6 +62,7 @@ export function Trees({
       attempts += 1
       const x = (random(attempts * 0.37, 12.1) - 0.5) * spread
       const z = (random(3.3, attempts * 0.21) - 0.5) * spread
+      if (avoid && avoid(x, z)) continue
       const y = heightAt(x, z)
       if (y < waterLevel + 0.6) continue
       const s = scale * (0.55 + Math.random() * 0.9)
@@ -67,7 +76,7 @@ export function Trees({
       })
     }
     return list
-  }, [count, spread, heightAt, waterLevel, scale, seed])
+  }, [count, spread, heightAt, waterLevel, scale, seed, avoid])
 
   useEffect(() => {
     if (!trunks.current || !crowns.current) return
@@ -88,8 +97,13 @@ export function Trees({
       trunks.current!.setMatrixAt(index, matrix)
       trunks.current!.setColorAt(index, tinted.copy(trunkColor).multiplyScalar(tree.tint))
 
-      position.set(tree.x, tree.y + 1.9 * tree.s, tree.z)
-      scaleVector.set(tree.s * 1.05, tree.s * (0.9 + (tree.tint - 0.78) * 0.4), tree.s * 1.05)
+      // The crown geometry is already lifted to the top of the trunk.
+      position.set(tree.x, tree.y, tree.z)
+      scaleVector.set(
+        tree.s * 1.1 * crownScale,
+        tree.s * (0.92 + (tree.tint - 0.78) * 0.4) * crownScale,
+        tree.s * 1.1 * crownScale,
+      )
       matrix.compose(position, quaternion, scaleVector)
       crowns.current!.setMatrixAt(index, matrix)
       crowns.current!.setColorAt(index, tinted.copy(base).multiplyScalar(tree.tint))
@@ -99,7 +113,7 @@ export function Trees({
     crowns.current.instanceMatrix.needsUpdate = true
     if (trunks.current.instanceColor) trunks.current.instanceColor.needsUpdate = true
     if (crowns.current.instanceColor) crowns.current.instanceColor.needsUpdate = true
-  }, [placements, canopy, trunk])
+  }, [placements, canopy, trunk, crownScale])
 
   return (
     <group>

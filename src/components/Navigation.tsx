@@ -8,7 +8,7 @@ import { SoundControl } from './SoundControl'
 const PRIMARY = [
   { id: 'explore', label: 'Explore the Bible', href: 'foundations' },
   { id: 'characters', label: 'Characters', href: 'characters' },
-  { id: 'stories', label: 'Stories', href: 'stories' },
+  { id: 'stories', label: 'Stories', href: 'genesis' },
   { id: 'timeline', label: 'Timeline', href: 'timeline' },
   { id: 'places', label: 'Places', href: 'places' },
   { id: 'scripture', label: 'Scripture', href: 'foundations' },
@@ -62,6 +62,10 @@ export function Navigation() {
   const go = (id: string) => {
     setOpen(false)
     audio.play('click')
+    if (id === 'genesis') {
+      window.location.hash = 'genesis'
+      return
+    }
     const exists = document.getElementById(id)
     if (exists && !SECTIONS.find((section) => section.id === id)?.forthcoming) {
       scrollToSection(id)

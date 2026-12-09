@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { AudioProvider } from './lib/audio/AudioProvider'
 import { ScrollProvider } from './lib/scroll/ScrollProvider'
 import { Preloader } from './components/Preloader'
@@ -11,8 +12,33 @@ import { Hero } from './sections/Hero'
 import { Foundations } from './sections/Foundations'
 import { Chamber } from './sections/Chamber'
 import { Footer } from './sections/Footer'
+import { CreationExperience } from './components/creation/CreationExperience'
+import { EdenExperience } from './components/eden/EdenExperience'
 
-export default function App() {
+/**
+ * Three experiences share one foundation:
+ *  - the threshold (Part One)
+ *  - the Creation (Part Two), reached at #genesis
+ *  - the Garden of Eden (Part Three), reached at #eden
+ */
+function useRoute(): string {
+  const [route, setRoute] = useState(() =>
+    typeof window === 'undefined' ? '' : window.location.hash.replace('#', ''),
+  )
+
+  useEffect(() => {
+    const onHash = () => {
+      setRoute(window.location.hash.replace('#', ''))
+      window.scrollTo(0, 0)
+    }
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+
+  return route
+}
+
+function ThresholdView() {
   return (
     <AudioProvider>
       <Preloader />
@@ -41,4 +67,18 @@ export default function App() {
       <DiscoveryPanel />
     </AudioProvider>
   )
+}
+
+export default function App() {
+  const route = useRoute()
+
+  if (route === 'genesis') {
+    return <CreationExperience />
+  }
+
+  if (route === 'eden') {
+    return <EdenExperience />
+  }
+
+  return <ThresholdView />
 }

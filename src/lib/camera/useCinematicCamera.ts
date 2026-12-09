@@ -37,6 +37,19 @@ export function useCinematicCamera(shots: Shot[], options: Options = {}) {
 
   const read = useMemo(() => progress ?? (() => worldState.local), [progress])
 
+  // Place the camera on mount so the very first rendered frame is correctly
+  // framed, even before the loop runs.
+  useEffect(() => {
+    const p = reduced ? 0.42 : THREE.MathUtils.clamp(read(), 0, 1)
+    sampleShots(shots, p, sampled)
+    camera.position.copy(sampled.position)
+    camera.fov = sampled.fov
+    camera.updateProjectionMatrix()
+    camera.lookAt(sampled.target)
+    look.copy(sampled.target)
+    first.current = true
+  }, [camera, look, read, reduced, sampled, shots])
+
   useEffect(() => {
     first.current = true
   }, [shots])

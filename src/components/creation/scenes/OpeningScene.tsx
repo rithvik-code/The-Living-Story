@@ -1,5 +1,4 @@
 import { useMemo } from 'react'
-import * as THREE from 'three'
 import { Starfield } from '../shared/Starfield'
 import { Motes } from '../shared/Motes'
 import { Glow } from '../shared/Glow'
@@ -48,7 +47,6 @@ export function OpeningScene() {
 
       <directionalLight position={[6, 8, 10]} intensity={0.5} color="#9fb3ff" />
       <pointLight position={[0, 3, -8]} intensity={2.2} color="#dfe8ff" distance={40} />
-      <primitive object={new THREE.Object3D()} visible={false} />
     </>
   )
 }

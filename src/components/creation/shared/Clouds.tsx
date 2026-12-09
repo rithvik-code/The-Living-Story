@@ -17,13 +17,13 @@ interface CloudsProps {
  * soft light they read as vapour, not as geometry.
  */
 export function Clouds({
-  count = 42,
-  spread = 180,
-  height = 26,
-  scale = 1,
-  color = '#e9eef0',
-  opacity = 0.62,
-  speed = 0.6,
+  count = 26,
+  spread = 260,
+  height = 54,
+  scale = 0.9,
+  color = '#eef2f2',
+  opacity = 0.36,
+  speed = 0.5,
 }: CloudsProps) {
   const group = useRef<THREE.Group>(null)
   const mesh = useRef<THREE.InstancedMesh>(null)
@@ -35,10 +35,13 @@ export function Clouds({
         color,
         roughness: 1,
         metalness: 0,
+        emissive: new THREE.Color(color),
+        emissiveIntensity: 0.45,
         transparent: true,
         opacity,
         depthWrite: false,
         flatShading: true,
+        fog: true,
       }),
     [color, opacity],
   )

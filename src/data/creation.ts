@@ -327,7 +327,3 @@ export const CREATION_DAYS: CreationDay[] = [
 
 export const DAYS = CREATION_DAYS.filter((day) => day.index > 0)
 export const OPENING = CREATION_DAYS[0]
-
-export function dayById(id: string): CreationDay | undefined {
-  return CREATION_DAYS.find((day) => day.id === id)
-}

@@ -1,5 +1,30 @@
+import { useMemo } from 'react'
+import { Billboard } from '@react-three/drei'
 import * as THREE from 'three'
-import { useGlowTexture } from './textures'
+
+const vertex = /* glsl */ `
+  varying vec2 vUv;
+  void main() {
+    vUv = uv;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  }
+`
+
+const fragment = /* glsl */ `
+  varying vec2 vUv;
+  uniform vec3 uColor;
+  uniform float uOpacity;
+
+  void main() {
+    float d = distance(vUv, vec2(0.5));
+    float core = smoothstep(0.5, 0.0, d);
+    float glow = pow(core, 3.2);
+    float halo = pow(core, 1.4) * 0.45;
+    float alpha = (glow + halo) * uOpacity;
+    gl_FragColor = vec4(uColor, alpha);
+    #include <colorspace_fragment>
+  }
+`
 
 interface GlowProps {
   position: [number, number, number]
@@ -10,28 +35,29 @@ interface GlowProps {
   mid?: string
 }
 
-/** A camera-facing halo. Used for the sun, the moon and the first light. */
-export function Glow({
-  position,
-  scale,
-  color = '#ffe7bd',
-  opacity = 0.9,
-  inner = 'rgba(255,255,255,1)',
-  mid = 'rgba(255,236,196,0.55)',
-}: GlowProps) {
-  const texture = useGlowTexture(inner, mid)
+/**
+ * A camera-facing halo, drawn as a shader plane. No texture, no sorting
+ * surprises — one quad that always reads as light.
+ */
+export function Glow({ position, scale, color = '#ffe7bd', opacity = 0.9 }: GlowProps) {
+  const uniforms = useMemo(
+    () => ({ uColor: { value: new THREE.Color(color) }, uOpacity: { value: opacity } }),
+    [color, opacity],
+  )
 
   return (
-    <sprite position={position} scale={[scale, scale, 1]} frustumCulled={false}>
-      <spriteMaterial
-        map={texture ?? undefined}
-        color={color}
-        transparent
-        opacity={opacity}
-        depthWrite={false}
-        blending={THREE.AdditiveBlending}
-        fog={false}
-      />
-    </sprite>
+    <Billboard position={position} follow>
+      <mesh scale={[scale, scale, 1]} frustumCulled={false}>
+        <planeGeometry args={[1, 1]} />
+        <shaderMaterial
+          vertexShader={vertex}
+          fragmentShader={fragment}
+          uniforms={uniforms}
+          transparent
+          depthWrite={false}
+          blending={THREE.AdditiveBlending}
+        />
+      </mesh>
+    </Billboard>
   )
 }

@@ -7,7 +7,7 @@ import { WaterPlane } from '../shared/WaterPlane'
 import { SkyDome } from '../shared/SkyDome'
 import { Clouds } from '../shared/Clouds'
 import { Glow } from '../shared/Glow'
-import { Shafts } from '../shared/Shafts'
+import { Shafts, type ShaftConfig } from '../shared/Shafts'
 import { Birds } from '../shared/Birds'
 import { Motes } from '../shared/Motes'
 import { makeNoise, fbm } from '../shared/noise'
@@ -23,7 +23,7 @@ const SHOTS: Shot[] = [
   { at: 1, position: [4, 4.5, 18], target: [-8, 4, -34], fov: 44 },
 ]
 
-const SHAFTS = [
+const SHAFTS: ShaftConfig[] = [
   { position: [-24, 18, -30], rotation: [0, 0.4, -0.3], scale: [16, 44, 1], opacity: 0.16, seed: 0.3 },
   { position: [20, 16, -40], rotation: [0, -0.35, 0.24], scale: [12, 40, 1], opacity: 0.13, seed: 0.7 },
 ]
@@ -76,34 +76,34 @@ export function LandScene() {
 
       <group ref={land}>
         <Terrain
-          size={280}
+          size={440}
           segments={120}
           heightAt={heightAt}
           colors={{ low: '#8a7954', mid: '#4c6238', high: '#7b8467', rock: '#5a5a52' }}
         />
         <Trees
-          count={150}
-          spread={170}
+          count={120}
+          spread={190}
           heightAt={heightAt}
           waterLevel={0.4}
-          scale={1.5}
+          scale={1.05}
           canopy="#3f6a3a"
           trunk="#4a3927"
           seed={12}
         />
         <Trees
-          count={80}
-          spread={110}
+          count={60}
+          spread={120}
           heightAt={heightAt}
           waterLevel={0.8}
-          scale={0.9}
+          scale={0.72}
           canopy="#5d7a3c"
           trunk="#5a4430"
           seed={31}
         />
       </group>
 
-      <Clouds count={26} spread={240} height={40} scale={2} color="#e6eee4" opacity={0.45} speed={0.4} />
+      <Clouds count={22} spread={300} height={52} scale={1.2} color="#eef3ea" opacity={0.34} speed={0.4} />
       <Birds count={18} radius={44} height={22} color="#2b3328" size={0.8} center={[-6, 0, -20]} />
 
       <Glow position={[-34, 16, -90]} scale={110} color="#ffe4b0" opacity={0.55} mid="rgba(255,225,180,0.3)" />
