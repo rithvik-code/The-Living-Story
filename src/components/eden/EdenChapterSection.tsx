@@ -129,11 +129,15 @@ export function EdenChapterSection({ chapter }: EdenChapterProps) {
         {isLast ? (
           <div className="eden-closing">
             <p className="eden-closing__text">
-              The garden is behind them. The promise is ahead. Part 04 will follow
-              the story outside Eden — the first family, the first altar, the
+              The garden is behind them. The promise is ahead. The story continues
+              outside Eden — the first family, the first altar, the flood, and the
               world that waits for the Redeemer.
             </p>
             <div className="eden-closing__actions">
+              <a className="cta" href="#after-eden" data-cursor="Continue to Part Four">
+                <span className="cta__dot" aria-hidden="true" />
+                The world after Eden
+              </a>
               <button type="button" className="c-link" onClick={() => goToChapter(0)}>
                 Return to the gate
               </button>

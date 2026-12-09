@@ -181,6 +181,10 @@
   margin-right: auto;
 }
 
+a.cta {
+  text-decoration: none;
+}
+
 .eden-closing__text {
   font-size: 0.9rem;
   line-height: 1.8;

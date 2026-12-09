@@ -14,12 +14,14 @@ import { Chamber } from './sections/Chamber'
 import { Footer } from './sections/Footer'
 import { CreationExperience } from './components/creation/CreationExperience'
 import { EdenExperience } from './components/eden/EdenExperience'
+import { AfterEdenExperience } from './components/afterEden/AfterEdenExperience'
 
 /**
  * Three experiences share one foundation:
  *  - the threshold (Part One)
  *  - the Creation (Part Two), reached at #genesis
  *  - the Garden of Eden (Part Three), reached at #eden
+ *  - the world after Eden (Part Four), reached at #after-eden
  */
 function useRoute(): string {
   const [route, setRoute] = useState(() =>
@@ -78,6 +80,10 @@ export default function App() {
 
   if (route === 'eden') {
     return <EdenExperience />
+  }
+
+  if (route === 'after-eden') {
+    return <AfterEdenExperience />
   }
 
   return <ThresholdView />
