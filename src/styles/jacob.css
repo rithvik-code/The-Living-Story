@@ -1,0 +1,1404 @@
+/* ============================================================
+   jacob AND THE PROMISE — Part Five
+   Built on the Part One tokens, the Part Two / Three kit and the
+   Part Four world pattern. Reuses the c-* classes; adds only what
+   Genesis 12–25 needs.
+   ============================================================ */
+
+.jacob {
+  position: relative;
+}
+
+/* ---------- Stage ---------- */
+
+.jacob-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: #2d2a22;
+}
+
+.jacob-stage canvas {
+  display: block;
+}
+
+.jacob-stage[data-mode='explore'] canvas {
+  touch-action: none;
+}
+
+.jacob-stage__veil {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: #17150f;
+  opacity: 0;
+}
+
+.jacob__scroll {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Explore keeps the page height (and the visitor's place) instead of collapsing it. */
+.jacob[data-mode='explore'] .jacob__scroll {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* ---------- Chapters ---------- */
+
+.jacob-chapter {
+  position: relative;
+  height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 0 var(--gutter) clamp(8.5rem, 19vh, 11rem);
+  pointer-events: none;
+}
+
+.jacob-chapter::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(80% 60% at 50% 104%, rgba(12, 10, 6, 0.86) 0%, rgba(12, 10, 6, 0.44) 46%, transparent 76%),
+    linear-gradient(to top, rgba(12, 10, 6, 0.58) 0%, rgba(12, 10, 6, 0.2) 40%, transparent 74%);
+}
+
+.jacob-chapter[data-align='right'] {
+  justify-content: flex-end;
+}
+
+.jacob-chapter[data-align='center'] {
+  justify-content: center;
+  text-align: center;
+}
+
+.jacob-chapter__content {
+  position: relative;
+  width: min(37rem, 100%);
+  pointer-events: auto;
+}
+
+.jacob-chapter .day__eyebrow {
+  flex-wrap: wrap;
+  gap: 0.35rem 1.2rem;
+}
+
+.jacob-chapter[data-align='center'] .day__eyebrow {
+  justify-content: center;
+}
+
+/* The gate and title open over bright sky: a soft scrim keeps the words legible. */
+.jacob-chapter--gate::before,
+.jacob-chapter--title::before {
+  background:
+    radial-gradient(90% 70% at 50% 56%, rgba(10, 9, 6, 0.46) 0%, rgba(10, 9, 6, 0.24) 46%, transparent 76%),
+    linear-gradient(to top, rgba(12, 10, 6, 0.7) 0%, rgba(12, 10, 6, 0.26) 42%, transparent 74%);
+}
+
+.jacob-chapter .day__eyebrow,
+.jacob-chapter__subtitle,
+.jacob-chapter .day__quote p {
+  text-shadow: 0 1px 18px rgba(0, 0, 0, 0.55), 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+.jacob-chapter__title {
+  margin-top: 0.7rem;
+  font-family: var(--font-monument);
+  font-weight: 400;
+  font-size: clamp(1.7rem, 4.2vw, 3.5rem);
+  line-height: 1.06;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--white-heaven);
+  text-shadow: 0 2px 44px rgba(0, 0, 0, 0.6);
+  text-wrap: balance;
+}
+
+.jacob-chapter--gate .jacob-chapter__title,
+.jacob-chapter--title .jacob-chapter__title {
+  font-size: clamp(2rem, 6.1vw, 4.8rem);
+  letter-spacing: 0.07em;
+  line-height: 1;
+}
+
+.jacob-chapter--title .jacob-chapter__content {
+  width: min(46rem, 100%);
+}
+
+.jacob-chapter__subtitle {
+  margin-top: 1rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1rem, 1.8vw, 1.4rem);
+  line-height: 1.5;
+  color: rgba(255, 250, 238, 0.88);
+}
+
+.after-tag {
+  display: block;
+  margin-top: 0.7rem;
+  font-family: var(--font-label);
+  font-style: normal;
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 244, 220, 0.5);
+}
+
+.jacob-chapter .day__quote {
+  max-width: 32rem;
+}
+
+.jacob-chapter[data-align='center'] .day__quote {
+  margin-inline: auto;
+}
+
+.jacob-chapter__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  align-items: center;
+  margin-top: 1.8rem;
+}
+
+.jacob-chapter[data-align='center'] .jacob-chapter__actions {
+  justify-content: center;
+}
+
+.jacob-chapter__hint {
+  position: absolute;
+  right: var(--gutter);
+  top: 5.6rem;
+  bottom: auto;
+  margin: 0;
+  font-family: var(--font-label);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 246, 222, 0.42);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.jacob-chapter__hint::before {
+  content: '';
+  width: 2.2rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+.jacob-chapter[data-align='center'] .jacob-chapter__hint {
+  right: var(--gutter);
+  left: auto;
+  transform: none;
+}
+
+/* ---------- The three promises ---------- */
+
+.jacob-promises {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 1.4rem;
+  max-width: 34rem;
+}
+
+.jacob-chapter[data-align='center'] .jacob-promises {
+  margin-inline: auto;
+}
+
+.jacob-promises__item {
+  border: 1px solid rgba(255, 240, 210, 0.16);
+  background: rgba(14, 12, 8, 0.34);
+  backdrop-filter: blur(4px);
+  grid-column: span 1;
+}
+
+.jacob-promises__item[data-open='true'] {
+  grid-column: 1 / -1;
+  border-color: rgba(255, 230, 180, 0.42);
+}
+
+.jacob-promises__button {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  width: 100%;
+  padding: 0.6rem 0.7rem;
+  text-align: left;
+  font-family: var(--font-label);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 246, 226, 0.82);
+}
+
+.jacob-promises__num {
+  font-size: 0.52rem;
+  color: rgba(255, 234, 190, 0.5);
+}
+
+.jacob-promises__text {
+  margin: 0;
+  padding: 0 0.8rem 0.8rem;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: rgba(255, 248, 234, 0.78);
+}
+
+.jacob-promises__ref {
+  display: block;
+  margin-top: 0.4rem;
+  font-family: var(--font-label);
+  font-size: 0.56rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 238, 204, 0.48);
+}
+
+/* ---------- Closing ---------- */
+
+.jacob-closing {
+  margin-top: 2.4rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid rgba(255, 240, 210, 0.18);
+}
+
+.jacob-closing__kicker {
+  margin: 0;
+  font-family: var(--font-monument);
+  font-size: clamp(1.1rem, 2.4vw, 1.7rem);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #ffe6b4;
+}
+
+.jacob-closing__title {
+  margin: 0.6rem 0 0.6rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.4vw, 1.7rem);
+  color: var(--white-heaven);
+}
+
+.jacob-closing__text {
+  max-width: 32rem;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: rgba(255, 248, 234, 0.72);
+}
+
+.jacob-closing__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  margin-top: 1rem;
+}
+
+.jacob-chapter[data-align='center'] .jacob-closing__text {
+  margin-inline: auto;
+}
+
+.jacob-chapter[data-align='center'] .jacob-closing__actions {
+  justify-content: center;
+}
+
+a.cta {
+  text-decoration: none;
+}
+
+/* ---------- Rail: thirteen movements ---------- */
+
+.jacob-rail {
+  gap: 0.1rem;
+}
+
+.jacob-rail .c-rail__item {
+  padding-inline: 0.25rem;
+}
+
+.jacob-rail .c-rail__label {
+  font-size: 0.52rem;
+  letter-spacing: 0.1em;
+}
+
+.jacob-rail .c-rail__num {
+  font-size: 0.52rem;
+}
+
+/* ---------- Panel ---------- */
+
+.jacob-panel {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.jacob-panel--wide {
+  width: min(66rem, 96vw);
+}
+
+.jacob-profile__line {
+  margin: 0.4rem 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1rem;
+  color: rgba(255, 246, 226, 0.75);
+}
+
+.jacob-profile__alt {
+  margin: 0.6rem 0 0;
+  font-size: 0.74rem;
+  color: rgba(255, 244, 222, 0.66);
+}
+
+.jacob-profile__alt .label {
+  margin-right: 0.4rem;
+}
+
+.jacob-profile__quote {
+  margin: 1.2rem 0;
+  padding-left: 1rem;
+  border-left: 1px solid rgba(255, 234, 190, 0.28);
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: rgba(255, 248, 232, 0.9);
+}
+
+.jacob-profile__quote cite {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.6rem;
+  font-style: normal;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 238, 204, 0.5);
+}
+
+.jacob-profile__sections {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.jacob-profile__section {
+  border-top: 1px solid rgba(255, 240, 210, 0.12);
+  padding: 0.7rem 0;
+}
+
+.jacob-profile__section summary {
+  cursor: pointer;
+  font-family: var(--font-label);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 242, 216, 0.85);
+  list-style: none;
+}
+
+.jacob-profile__section summary::-webkit-details-marker {
+  display: none;
+}
+
+.jacob-profile__section p {
+  margin: 0.6rem 0 0;
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: rgba(255, 248, 234, 0.74);
+}
+
+.jacob-profile__relations {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  color: rgba(255, 248, 234, 0.76);
+}
+
+.jacob-profile__relations strong {
+  font-weight: 400;
+  color: #ffe6b4;
+}
+
+.jacob-profile__relations span {
+  display: block;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 240, 210, 0.42);
+}
+
+.jacob-profile__events {
+  display: grid;
+  gap: 0.3rem;
+  margin-top: 0.4rem;
+}
+
+/* ---------- Timeline ---------- */
+
+.jacob-timeline {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.1rem;
+}
+
+.jacob-timeline button {
+  display: grid;
+  grid-template-columns: 2.4rem 1fr auto;
+  gap: 0.6rem;
+  align-items: baseline;
+  width: 100%;
+  padding: 0.5rem 0;
+  text-align: left;
+  border-top: 1px solid rgba(255, 240, 210, 0.1);
+  color: rgba(255, 248, 234, 0.72);
+  font-size: 0.82rem;
+}
+
+.jacob-timeline button:hover {
+  color: var(--white-heaven);
+}
+
+.jacob-timeline li[data-active='true'] .jacob-timeline__title {
+  color: #ffe6b4;
+}
+
+.jacob-timeline__num {
+  font-family: var(--font-label);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  color: rgba(255, 234, 190, 0.5);
+}
+
+.jacob-timeline__title {
+  font-family: var(--font-label);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.jacob-timeline__ref {
+  font-size: 0.66rem;
+  color: rgba(255, 240, 210, 0.42);
+}
+
+/* ---------- Family tree ---------- */
+
+.jacob-family__strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.1rem;
+  margin: 0.4rem 0 1rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid rgba(255, 240, 210, 0.12);
+}
+
+.jacob-family {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(14rem, 1fr);
+  gap: clamp(1rem, 2.4vw, 2rem);
+  align-items: start;
+}
+
+.jacob-family__frame {
+  border: 1px solid rgba(255, 238, 204, 0.18);
+  background: #8d7a58;
+  overflow: hidden;
+}
+
+.jacob-family__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 100 / 76;
+  user-select: none;
+}
+
+.jacob-family__node {
+  cursor: pointer;
+  outline: none;
+}
+
+.jacob-family__node:hover text,
+.jacob-family__node:focus-visible text {
+  fill: #fff6e0;
+}
+
+.jacob-family__legend {
+  margin: 0;
+  padding: 0.5rem 0.7rem;
+  font-family: var(--font-label);
+  font-size: 0.52rem;
+  letter-spacing: 0.08em;
+  color: rgba(30, 24, 14, 0.66);
+  background: rgba(255, 244, 214, 0.3);
+}
+
+.jacob-family__detail {
+  border-top: 1px solid rgba(255, 240, 210, 0.14);
+  padding-top: 0.8rem;
+}
+
+.jacob-family__title {
+  margin: 0.3rem 0 0.3rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.2vw, 1.7rem);
+  color: var(--white-heaven);
+}
+
+.jacob-family__title span {
+  display: block;
+  margin-top: 0.3rem;
+  font-family: var(--font-label);
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 240, 210, 0.45);
+}
+
+.jacob-family__ref {
+  margin: 0;
+  font-size: 0.7rem;
+  color: rgba(255, 240, 210, 0.55);
+}
+
+.jacob-family__body {
+  margin: 0.7rem 0 1rem;
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: rgba(255, 248, 234, 0.78);
+}
+
+.jacob-family__links {
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.jacob-family__edge-ref {
+  display: block;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 240, 210, 0.4);
+}
+
+.jacob-family__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  margin-top: 1rem;
+}
+
+.jacob-family__note {
+  margin: 1rem 0 0;
+  padding: 0.6rem 0.7rem;
+  border-left: 1px solid rgba(255, 222, 158, 0.35);
+  background: rgba(255, 236, 196, 0.04);
+  font-size: 0.74rem;
+  line-height: 1.55;
+  color: rgba(255, 242, 218, 0.66);
+}
+
+/* ---------- Journey map ---------- */
+
+.jacob-map {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(14rem, 1fr);
+  gap: clamp(1rem, 2.4vw, 2rem);
+  margin-top: 1rem;
+  align-items: start;
+}
+
+.jacob-map__frame {
+  position: relative;
+  border: 1px solid rgba(255, 238, 204, 0.18);
+  background: #8d7a58;
+  overflow: hidden;
+}
+
+.jacob-map__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 100 / 62;
+  touch-action: none;
+  user-select: none;
+}
+
+.jacob-map__marker {
+  cursor: pointer;
+  outline: none;
+}
+
+.jacob-map__marker:hover text,
+.jacob-map__marker:focus-visible text {
+  fill: #fff6e0;
+}
+
+.jacob-map__controls {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  display: flex;
+  gap: 0.3rem;
+}
+
+.jacob-map__controls .c-btn {
+  min-width: 2rem;
+  padding: 0.35rem 0.55rem;
+  font-size: 0.62rem;
+}
+
+.jacob-map__caption {
+  margin: 0;
+  padding: 0.45rem 0.7rem 0.55rem;
+  font-family: var(--font-label);
+  font-size: 0.52rem;
+  letter-spacing: 0.1em;
+  color: rgba(30, 24, 14, 0.72);
+  background: rgba(24, 20, 12, 0.08);
+  border-top: 1px solid rgba(30, 24, 14, 0.16);
+}
+
+.jacob-map__detail {
+  border-top: 1px solid rgba(255, 240, 210, 0.14);
+  padding-top: 0.8rem;
+}
+
+.jacob-map__title {
+  margin: 0.3rem 0 0.3rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.2vw, 1.7rem);
+  color: var(--white-heaven);
+}
+
+.jacob-map__douay,
+.jacob-map__region {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: rgba(255, 240, 210, 0.55);
+}
+
+.jacob-map__body {
+  margin: 0.8rem 0 0;
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: rgba(255, 248, 234, 0.78);
+}
+
+.jacob-map__note {
+  margin: 0.9rem 0;
+  padding: 0.6rem 0.7rem;
+  border-left: 1px solid rgba(255, 222, 158, 0.35);
+  background: rgba(255, 236, 196, 0.04);
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: rgba(255, 242, 218, 0.66);
+}
+
+.jacob-map__refs {
+  list-style: none;
+  margin: 0.3rem 0 0.9rem;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.9rem;
+  font-size: 0.72rem;
+  color: rgba(255, 244, 222, 0.66);
+}
+
+.jacob-map__characters {
+  margin: 0.3rem 0 0.9rem;
+  font-size: 0.78rem;
+  color: rgba(255, 244, 222, 0.7);
+  text-transform: capitalize;
+}
+
+.jacob-map__stories {
+  display: grid;
+  gap: 0.3rem;
+  margin-top: 0.4rem;
+}
+
+.jacob-map__journey {
+  list-style: none;
+  margin: 0.7rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.1rem;
+  max-height: 24rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.jacob-map__step {
+  display: flex;
+  gap: 0.7rem;
+  align-items: baseline;
+  width: 100%;
+  padding: 0.45rem 0.2rem;
+  text-align: left;
+  border-top: 1px solid rgba(255, 240, 210, 0.1);
+  color: rgba(255, 248, 234, 0.72);
+}
+
+.jacob-map__step:hover {
+  color: var(--white-heaven);
+}
+
+.jacob-map__step strong {
+  display: block;
+  font-family: var(--font-label);
+  font-size: 0.64rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.jacob-map__step em {
+  display: block;
+  margin-top: 0.15rem;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-style: italic;
+  color: rgba(255, 240, 210, 0.45);
+}
+
+.jacob-map__step-num {
+  font-family: var(--font-label);
+  font-size: 0.54rem;
+  color: rgba(255, 234, 190, 0.45);
+}
+
+.jacob-map__journey li[data-active='true'] .jacob-map__step {
+  color: #ffe6b4;
+}
+
+.jacob-map__now {
+  margin-top: 0.9rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid rgba(255, 230, 180, 0.22);
+  background: rgba(255, 236, 196, 0.05);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: rgba(255, 248, 232, 0.8);
+}
+
+.jacob-map__now p {
+  margin: 0 0 0.5rem;
+}
+
+.jacob-map__legend {
+  list-style: none;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  color: rgba(255, 244, 222, 0.62);
+}
+
+.jacob-map__legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.jacob-map__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+/* ---------- Explore ---------- */
+
+.jacob-explore {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.jacob-explore[data-hidden='true'] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.jacob-crosshair {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 26px;
+  height: 26px;
+  transform: translate(-50%, -50%);
+}
+
+.jacob-crosshair__dot,
+.jacob-crosshair__ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+
+.jacob-crosshair__dot {
+  width: 4px;
+  height: 4px;
+  background: rgba(255, 246, 226, 0.85);
+}
+
+.jacob-crosshair__ring {
+  width: 22px;
+  height: 22px;
+  border: 1px solid rgba(255, 246, 226, 0.28);
+}
+
+.jacob-hover {
+  position: absolute;
+  top: calc(50% + 2.6rem);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  margin: 0;
+  padding: 0.5rem 0.9rem;
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--white-heaven);
+  background: rgba(16, 14, 10, 0.55);
+  border: 1px solid rgba(255, 240, 210, 0.16);
+  backdrop-filter: blur(6px);
+}
+
+.jacob-hover span {
+  font-size: 0.52rem;
+  letter-spacing: 0.2em;
+  color: rgba(255, 238, 204, 0.55);
+}
+
+.jacob-explore__hint {
+  position: absolute;
+  left: 50%;
+  bottom: 6.4rem;
+  transform: translateX(-50%);
+  margin: 0;
+  font-family: var(--font-label);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 246, 222, 0.42);
+  text-align: center;
+}
+
+.jacob-explore__actions {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  pointer-events: auto;
+}
+
+.jacob-pad {
+  position: absolute;
+  left: var(--gutter);
+  bottom: 2rem;
+  width: 132px;
+  height: 132px;
+  display: none;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 0.2rem;
+  pointer-events: auto;
+}
+
+.jacob-pad__btn {
+  border: 1px solid rgba(255, 240, 210, 0.2);
+  background: rgba(16, 14, 10, 0.45);
+  color: rgba(255, 246, 226, 0.8);
+  font-size: 0.95rem;
+  border-radius: 4px;
+  backdrop-filter: blur(4px);
+}
+
+.jacob-pad__btn--up {
+  grid-area: 1 / 2;
+}
+.jacob-pad__btn--left {
+  grid-area: 2 / 1;
+}
+.jacob-pad__btn--down {
+  grid-area: 3 / 2;
+}
+.jacob-pad__btn--right {
+  grid-area: 2 / 3;
+}
+
+@media (pointer: coarse) {
+  .jacob-pad {
+    display: grid;
+  }
+  .jacob-explore__hint {
+    display: none;
+  }
+}
+
+/* ---------- Tutorial ---------- */
+
+.jacob-tutorial {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--gutter);
+  background: rgba(10, 9, 6, 0.6);
+  backdrop-filter: blur(6px);
+}
+
+.jacob-tutorial__panel {
+  width: min(34rem, 100%);
+  padding: clamp(1.5rem, 4vw, 2.6rem);
+  background: rgba(18, 16, 12, 0.94);
+  border: 1px solid rgba(255, 240, 210, 0.14);
+}
+
+.jacob-tutorial__title {
+  margin: 0.5rem 0 1.4rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  color: var(--white-heaven);
+}
+
+.jacob-tutorial__list {
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+}
+
+.jacob-tutorial__list li {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+}
+
+.jacob-tutorial__num {
+  font-family: var(--font-label);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  color: rgba(255, 234, 190, 0.5);
+  padding-top: 0.2rem;
+}
+
+.jacob-tutorial__list strong {
+  display: block;
+  font-family: var(--font-label);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 242, 214, 0.9);
+}
+
+.jacob-tutorial__list p {
+  margin: 0.25rem 0 0;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: rgba(255, 248, 234, 0.72);
+}
+
+.jacob-tutorial__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.4rem;
+  margin-top: 1.8rem;
+}
+
+/* ---------- Discovery ---------- */
+
+.jacob-discovery {
+  z-index: 20;
+}
+
+.jacob-discovery__verse {
+  margin: 0.8rem 0;
+  padding-left: 0.8rem;
+  border-left: 1px solid rgba(255, 234, 190, 0.28);
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: rgba(255, 248, 232, 0.88);
+}
+
+.jacob-discovery__verse cite {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.56rem;
+  font-style: normal;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 238, 204, 0.5);
+}
+
+.jacob-discovery__ccc {
+  margin: 0.8rem 0 0;
+  font-family: var(--font-label);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 234, 190, 0.55);
+}
+
+/* ---------- Reading extras ---------- */
+
+.jacob-reading__acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem 1.3rem;
+  margin-top: 1.4rem;
+  line-height: 1.2;
+}
+
+.jacob-reading__table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  color: rgba(255, 248, 234, 0.78);
+}
+
+.jacob-reading__table caption {
+  caption-side: bottom;
+  padding-top: 0.7rem;
+  text-align: left;
+  font-size: 0.72rem;
+  color: rgba(255, 240, 210, 0.5);
+}
+
+.jacob-reading__table th,
+.jacob-reading__table td {
+  padding: 0.45rem 0.6rem;
+  border-bottom: 1px solid rgba(255, 240, 210, 0.12);
+  text-align: left;
+}
+
+.jacob-reading__table thead th {
+  font-family: var(--font-label);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 240, 210, 0.5);
+}
+
+.jacob-reading__table tbody th {
+  font-weight: 400;
+  color: #ffe6b4;
+}
+
+.jacob-reading__profile + .jacob-reading__profile {
+  margin-top: 1.6rem;
+}
+
+.jacob-reading__relations {
+  margin: 0.6rem 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: rgba(255, 248, 234, 0.72);
+}
+
+/* ---------- Narrow screens ---------- */
+
+@media (max-width: 900px) {
+  .jacob-chapter {
+    padding-bottom: clamp(9rem, 20vh, 12rem);
+  }
+
+  /* The footer is taller than in Part Four: give it its own ground. */
+  .jacob .c-progress {
+    padding-top: 1.4rem;
+    background: linear-gradient(to top, rgba(8, 7, 4, 0.98) 0%, rgba(8, 7, 4, 0.94) 82%, rgba(8, 7, 4, 0.55) 100%);
+    backdrop-filter: blur(3px);
+  }
+
+  .jacob .c-progress__links {
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+  }
+
+  .jacob .c-progress__controls {
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .jacob .c-progress__links .c-link {
+    white-space: nowrap;
+  }
+
+  .jacob-chapter__hint {
+    display: none;
+  }
+
+  .jacob-promises {
+    grid-template-columns: 1fr;
+  }
+
+  .jacob-panel--wide {
+    width: min(34rem, 96vw);
+  }
+
+  .jacob-family,
+  .jacob-map {
+    grid-template-columns: 1fr;
+  }
+
+  .jacob-map__caption {
+    display: none;
+  }
+
+  .jacob-explore__actions {
+    left: var(--gutter);
+    right: auto;
+    bottom: 1.2rem;
+    max-width: 62%;
+  }
+
+  .jacob-pad {
+    left: auto;
+    right: var(--gutter);
+    bottom: 1.2rem;
+  }
+}
+
+@media (max-width: 620px) {
+  /* Two modes move to the footer on narrow screens; both stay on the keyboard. */
+  .jacob-nav .c-nav__modes .c-btn:nth-child(2),
+  .jacob-nav .c-nav__modes .c-btn:nth-child(5) {
+    display: none;
+  }
+
+  .jacob-nav .c-nav__mark-title {
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+  }
+
+  .jacob-rail .c-rail__label {
+    display: none;
+  }
+
+  .jacob-rail .c-rail__item {
+    padding-inline: 0.15rem;
+  }
+
+  .jacob-map__journey {
+    max-height: none;
+  }
+}
+
+/* ============================================================
+   PART SIX ADDITIONS - the twelve sons, as Genesis lists them
+   ============================================================ */
+
+.jacob-tribes {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
+  gap: 1.6rem;
+  margin-top: 1.2rem;
+}
+
+.jacob-tribes__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-content: start;
+}
+
+.jacob-tribes__group {
+  border: 1px solid rgba(255, 240, 210, 0.12);
+  background: rgba(14, 12, 8, 0.3);
+  padding: 0.7rem 0.75rem 0.8rem;
+}
+
+.jacob-tribes__mother {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid rgba(255, 240, 210, 0.1);
+}
+
+.jacob-tribes__mother h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 400;
+  color: rgba(255, 246, 226, 0.92);
+}
+
+.jacob-tribes__mother p {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-label);
+  font-size: 0.5rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 240, 210, 0.45);
+}
+
+.jacob-tribes__count {
+  font-family: var(--font-monument);
+  font-size: 0.66rem;
+  color: rgba(255, 234, 190, 0.55);
+}
+
+.jacob-tribes__list {
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0;
+}
+
+.jacob-tribes__item {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.4rem;
+  width: 100%;
+  padding: 0.32rem 0.2rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 240, 210, 0.06);
+  color: rgba(255, 246, 226, 0.8);
+  transition: color 220ms var(--ease-cinematic), background-color 220ms var(--ease-cinematic);
+}
+
+.jacob-tribes__item:hover,
+.jacob-tribes__item[data-active='true'] {
+  background: rgba(255, 230, 180, 0.06);
+  color: #fff6e0;
+}
+
+.jacob-tribes__order {
+  font-family: var(--font-label);
+  font-size: 0.5rem;
+  letter-spacing: 0.1em;
+  color: rgba(255, 234, 190, 0.45);
+}
+
+.jacob-tribes__name {
+  font-family: var(--font-label);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.jacob-tribes__douay {
+  font-family: var(--font-label);
+  font-size: 0.48rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 240, 210, 0.35);
+}
+
+.jacob-tribes__detail {
+  border-left: 1px solid rgba(255, 234, 190, 0.16);
+  padding-left: 1.2rem;
+}
+
+.jacob-tribes__title {
+  margin: 0.3rem 0 0.2rem;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 400;
+  color: #fff4d8;
+}
+
+.jacob-tribes__douay-line {
+  margin: 0;
+  font-family: var(--font-label);
+  font-size: 0.55rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 240, 210, 0.5);
+}
+
+.jacob-tribes__meaning {
+  margin: 1rem 0 0.8rem;
+  padding-left: 0.8rem;
+  border-left: 1px solid rgba(255, 234, 190, 0.28);
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  line-height: 1.5;
+  color: rgba(255, 248, 232, 0.9);
+}
+
+.jacob-tribes__note {
+  margin: 0 0 1rem;
+  font-size: 0.84rem;
+  line-height: 1.65;
+  color: rgba(255, 248, 234, 0.76);
+}
+
+.jacob-tribes__blessing {
+  margin: 0.3rem 0 1rem;
+  font-family: var(--font-label);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: rgba(255, 238, 204, 0.75);
+}
+
+.jacob-tribes__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  align-items: flex-start;
+}
+
+.jacob-tribes__policy {
+  margin: 1.2rem 0 0;
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(255, 240, 210, 0.1);
+  font-size: 0.66rem;
+  line-height: 1.6;
+  color: rgba(255, 240, 210, 0.42);
+}
+
+@media (max-width: 900px) {
+  .jacob-tribes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .jacob-tribes__detail {
+    border-left: 0;
+    border-top: 1px solid rgba(255, 234, 190, 0.16);
+    padding-left: 0;
+    padding-top: 1.1rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .jacob-tribes__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

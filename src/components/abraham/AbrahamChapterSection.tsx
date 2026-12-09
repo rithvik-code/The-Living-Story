@@ -364,11 +364,15 @@ export function AbrahamChapterSection({ chapter }: { chapter: AbrahamChapter }) 
             <p className="abraham-closing__kicker">The promise continues</p>
             <p className="abraham-closing__title">The story of Isaac and Jacob awaits.</p>
             <p className="abraham-closing__text">
-              Abraham is buried in the cave he bought, and the promise passes to his son. The next
-              chapter of Genesis has not been built yet. What is here ends with a branch reaching
-              toward Isaac, and another beginning to emerge.
+              Abraham is buried in the cave he bought, and the promise passes to his son. Genesis
+              turns next to Isaac, to twins who struggle before they are born, and to a household
+              through which the promise becomes a people.
             </p>
             <div className="abraham-closing__actions">
+              <a className="cta" href="#jacob" data-cursor="Continue to Isaac, Jacob and Esau">
+                <span className="cta__dot" aria-hidden="true" />
+                Continue to Isaac, Jacob and Esau
+              </a>
               <button type="button" className="c-link" onClick={() => goToChapter(0)}>
                 Return to the beginning
               </button>

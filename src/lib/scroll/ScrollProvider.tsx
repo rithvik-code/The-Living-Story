@@ -69,13 +69,19 @@ export function ScrollProvider({ children }: ScrollProviderProps) {
   return <>{children}</>
 }
 
-export function scrollToSection(id: string): void {
+export function setPageScrollEnabled(enabled: boolean): void {
+  if (!activeLenis) return
+  if (enabled) activeLenis.start()
+  else activeLenis.stop()
+}
+
+export function scrollToSection(id: string, immediate = false): void {
   const target = document.getElementById(id)
   if (!target) return
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   if (activeLenis) {
-    activeLenis.scrollTo(target, { duration: reduced ? 0 : 1.7, offset: 0 })
+    activeLenis.scrollTo(target, { duration: reduced || immediate ? 0 : 1.7, offset: 0, immediate })
     return
   }
-  target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
+  target.scrollIntoView({ behavior: reduced || immediate ? 'auto' : 'smooth', block: 'start' })
 }
