@@ -1,5 +1,4 @@
 import { useMemo } from 'react'
-import * as THREE from 'three'
 import { Trees } from '../../creation/shared/Trees'
 import { Clouds } from '../../creation/shared/Clouds'
 import { Birds } from '../../creation/shared/Birds'
@@ -7,7 +6,7 @@ import { Motes } from '../../creation/shared/Motes'
 import { Glow } from '../../creation/shared/Glow'
 import { DryGrass, Rocks, Monolith } from '../../afterEden/world/common'
 import { useQuality } from '../../../lib/hooks/useQuality'
-import { WorldShell, Person, Spot, Altar, Tent, Well, Town, type WorldProps } from './parts'
+import { WorldShell, Person, Spot, Tent, Well, Town, type WorldProps } from './parts'
 import {
   wildernessHeight,
   WILDERNESS_MOODS,
@@ -153,10 +152,10 @@ export function MamreWorld({ mood, interactive = false, onDiscover, onProfile, o
   const oaks = useMemo(
     () =>
       [
-        [-14, -30],
-        [14, -34],
-        [18, -22],
-        [-18, -20],
+        [-16, -34],
+        [-20, -18],
+        [20, -40],
+        [-10, -44],
       ] as Array<[number, number]>,
     [],
   )
@@ -166,16 +165,16 @@ export function MamreWorld({ mood, interactive = false, onDiscover, onProfile, o
       <WorldShell palette={palette} heightAt={mamreHeight} waterLevel={MAMRE_LEVEL} night={night} />
 
       <Trees
-        count={high ? 34 : 20}
+        count={high ? 22 : 14}
         spread={280}
         heightAt={mamreHeight}
         waterLevel={MAMRE_LEVEL}
         scale={1.5}
-        canopy={night ? '#3f4a30' : '#5e6236'}
-        trunk="#463828"
+        canopy={night ? '#46502f' : '#6a7040'}
+        trunk="#54432f"
         seed={71}
         crownScale={1.9}
-        avoid={(x, z) => Math.abs(x) < 16 && z > -30 && z < -6}
+        avoid={(x, z) => Math.abs(x) < 24 && z > -40 && z < 4}
       />
 
       <DryGrass

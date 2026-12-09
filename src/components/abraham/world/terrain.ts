@@ -228,14 +228,17 @@ export const MAMRE_MOODS: WorldMood[] = [
     sunPosition: [-58, 42, -68],
   }),
   mood('#4d5c5c', '#ecd0a0', '#bcaa86', { low: '#5a5838', mid: '#676140', high: '#7a7148', rock: '#6d664c' }, '#ffe2ae', {
-    sunPosition: [56, 38, -72],
+    sunPosition: [46, 42, 46],
+    hemiIntensity: 1.45,
   }),
   mood('#5f6a58', '#f4d8a4', '#c6b28a', { low: '#5f5c3a', mid: '#6f6844', high: '#827a4e', rock: '#726a4e' }, '#ffe8b8', {
-    sunPosition: [-44, 46, -76],
+    sunPosition: [34, 46, 52],
+    hemiIntensity: 1.5,
     glowScale: 48,
   }),
   mood('#5c6a5c', '#f2d6a2', '#c3b088', { low: '#5d5a39', mid: '#6c6542', high: '#7f764b', rock: '#716a4e' }, '#ffe6b2', {
-    sunPosition: [48, 40, -74],
+    sunPosition: [40, 42, 40],
+    hemiIntensity: 1.45,
   }),
   mood('#3d4652', '#c9a87c', '#8a7d66', { low: '#4f4a32', mid: '#5c5438', high: '#6b6242', rock: '#5f5844' }, '#ffdca6', {
     fogDensity: 0.0084,

@@ -1,0 +1,1204 @@
+/* ============================================================
+   ABRAHAM AND THE PROMISE — Part Five
+   Built on the Part One tokens, the Part Two / Three kit and the
+   Part Four world pattern. Reuses the c-* classes; adds only what
+   Genesis 12–25 needs.
+   ============================================================ */
+
+.abraham {
+  position: relative;
+}
+
+/* ---------- Stage ---------- */
+
+.abraham-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: #2d2a22;
+}
+
+.abraham-stage canvas {
+  display: block;
+}
+
+.abraham-stage[data-mode='explore'] canvas {
+  touch-action: none;
+}
+
+.abraham-stage__veil {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: #17150f;
+  opacity: 0;
+}
+
+.abraham__scroll {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.abraham[data-mode='explore'] .abraham__scroll {
+  display: none;
+}
+
+/* ---------- Chapters ---------- */
+
+.abraham-chapter {
+  position: relative;
+  height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 0 var(--gutter) clamp(7rem, 14vh, 9.5rem);
+  pointer-events: none;
+}
+
+.abraham-chapter::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(80% 60% at 50% 104%, rgba(12, 10, 6, 0.86) 0%, rgba(12, 10, 6, 0.44) 46%, transparent 76%),
+    linear-gradient(to top, rgba(12, 10, 6, 0.58) 0%, rgba(12, 10, 6, 0.2) 40%, transparent 74%);
+}
+
+.abraham-chapter[data-align='right'] {
+  justify-content: flex-end;
+}
+
+.abraham-chapter[data-align='center'] {
+  justify-content: center;
+  text-align: center;
+}
+
+.abraham-chapter__content {
+  position: relative;
+  width: min(37rem, 100%);
+  pointer-events: auto;
+}
+
+.abraham-chapter .day__eyebrow {
+  flex-wrap: wrap;
+  gap: 0.35rem 1.2rem;
+}
+
+.abraham-chapter[data-align='center'] .day__eyebrow {
+  justify-content: center;
+}
+
+.abraham-chapter__title {
+  margin-top: 0.7rem;
+  font-family: var(--font-monument);
+  font-weight: 400;
+  font-size: clamp(1.7rem, 4.2vw, 3.5rem);
+  line-height: 1.06;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--white-heaven);
+  text-shadow: 0 2px 44px rgba(0, 0, 0, 0.6);
+  text-wrap: balance;
+}
+
+.abraham-chapter--gate .abraham-chapter__title,
+.abraham-chapter--title .abraham-chapter__title {
+  font-size: clamp(2rem, 6.1vw, 4.8rem);
+  letter-spacing: 0.07em;
+  line-height: 1;
+}
+
+.abraham-chapter--title .abraham-chapter__content {
+  width: min(46rem, 100%);
+}
+
+.abraham-chapter__subtitle {
+  margin-top: 1rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1rem, 1.8vw, 1.4rem);
+  line-height: 1.5;
+  color: rgba(255, 250, 238, 0.88);
+}
+
+.after-tag {
+  display: block;
+  margin-top: 0.7rem;
+  font-family: var(--font-label);
+  font-style: normal;
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 244, 220, 0.5);
+}
+
+.abraham-chapter .day__quote {
+  max-width: 32rem;
+}
+
+.abraham-chapter[data-align='center'] .day__quote {
+  margin-inline: auto;
+}
+
+.abraham-chapter__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  align-items: center;
+  margin-top: 1.8rem;
+}
+
+.abraham-chapter[data-align='center'] .abraham-chapter__actions {
+  justify-content: center;
+}
+
+.abraham-chapter__hint {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 2.4rem;
+  margin: 0;
+  font-family: var(--font-label);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 246, 222, 0.42);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.abraham-chapter__hint::before {
+  content: '';
+  width: 2.2rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+.abraham-chapter[data-align='center'] .abraham-chapter__hint {
+  right: auto;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* ---------- The three promises ---------- */
+
+.abraham-promises {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 1.4rem;
+  max-width: 34rem;
+}
+
+.abraham-chapter[data-align='center'] .abraham-promises {
+  margin-inline: auto;
+}
+
+.abraham-promises__item {
+  border: 1px solid rgba(255, 240, 210, 0.16);
+  background: rgba(14, 12, 8, 0.34);
+  backdrop-filter: blur(4px);
+  grid-column: span 1;
+}
+
+.abraham-promises__item[data-open='true'] {
+  grid-column: 1 / -1;
+  border-color: rgba(255, 230, 180, 0.42);
+}
+
+.abraham-promises__button {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  width: 100%;
+  padding: 0.6rem 0.7rem;
+  text-align: left;
+  font-family: var(--font-label);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 246, 226, 0.82);
+}
+
+.abraham-promises__num {
+  font-size: 0.52rem;
+  color: rgba(255, 234, 190, 0.5);
+}
+
+.abraham-promises__text {
+  margin: 0;
+  padding: 0 0.8rem 0.8rem;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: rgba(255, 248, 234, 0.78);
+}
+
+.abraham-promises__ref {
+  display: block;
+  margin-top: 0.4rem;
+  font-family: var(--font-label);
+  font-size: 0.56rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 238, 204, 0.48);
+}
+
+/* ---------- Closing ---------- */
+
+.abraham-closing {
+  margin-top: 2.4rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid rgba(255, 240, 210, 0.18);
+}
+
+.abraham-closing__kicker {
+  margin: 0;
+  font-family: var(--font-monument);
+  font-size: clamp(1.1rem, 2.4vw, 1.7rem);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #ffe6b4;
+}
+
+.abraham-closing__title {
+  margin: 0.6rem 0 0.6rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.4vw, 1.7rem);
+  color: var(--white-heaven);
+}
+
+.abraham-closing__text {
+  max-width: 32rem;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: rgba(255, 248, 234, 0.72);
+}
+
+.abraham-closing__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  margin-top: 1rem;
+}
+
+.abraham-chapter[data-align='center'] .abraham-closing__text {
+  margin-inline: auto;
+}
+
+.abraham-chapter[data-align='center'] .abraham-closing__actions {
+  justify-content: center;
+}
+
+a.cta {
+  text-decoration: none;
+}
+
+/* ---------- Rail: thirteen movements ---------- */
+
+.abraham-rail {
+  gap: 0.1rem;
+}
+
+.abraham-rail .c-rail__item {
+  padding-inline: 0.25rem;
+}
+
+.abraham-rail .c-rail__label {
+  font-size: 0.52rem;
+  letter-spacing: 0.1em;
+}
+
+.abraham-rail .c-rail__num {
+  font-size: 0.52rem;
+}
+
+/* ---------- Panel ---------- */
+
+.abraham-panel {
+  max-height: min(88vh, 900px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.abraham-panel--wide {
+  width: min(66rem, 96vw);
+}
+
+.abraham-profile__line {
+  margin: 0.4rem 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1rem;
+  color: rgba(255, 246, 226, 0.75);
+}
+
+.abraham-profile__alt {
+  margin: 0.6rem 0 0;
+  font-size: 0.74rem;
+  color: rgba(255, 244, 222, 0.66);
+}
+
+.abraham-profile__alt .label {
+  margin-right: 0.4rem;
+}
+
+.abraham-profile__quote {
+  margin: 1.2rem 0;
+  padding-left: 1rem;
+  border-left: 1px solid rgba(255, 234, 190, 0.28);
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: rgba(255, 248, 232, 0.9);
+}
+
+.abraham-profile__quote cite {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.6rem;
+  font-style: normal;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 238, 204, 0.5);
+}
+
+.abraham-profile__sections {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.abraham-profile__section {
+  border-top: 1px solid rgba(255, 240, 210, 0.12);
+  padding: 0.7rem 0;
+}
+
+.abraham-profile__section summary {
+  cursor: pointer;
+  font-family: var(--font-label);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 242, 216, 0.85);
+  list-style: none;
+}
+
+.abraham-profile__section summary::-webkit-details-marker {
+  display: none;
+}
+
+.abraham-profile__section p {
+  margin: 0.6rem 0 0;
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: rgba(255, 248, 234, 0.74);
+}
+
+.abraham-profile__relations {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  color: rgba(255, 248, 234, 0.76);
+}
+
+.abraham-profile__relations strong {
+  font-weight: 400;
+  color: #ffe6b4;
+}
+
+.abraham-profile__relations span {
+  display: block;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 240, 210, 0.42);
+}
+
+.abraham-profile__events {
+  display: grid;
+  gap: 0.3rem;
+  margin-top: 0.4rem;
+}
+
+/* ---------- Timeline ---------- */
+
+.abraham-timeline {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.1rem;
+}
+
+.abraham-timeline button {
+  display: grid;
+  grid-template-columns: 2.4rem 1fr auto;
+  gap: 0.6rem;
+  align-items: baseline;
+  width: 100%;
+  padding: 0.5rem 0;
+  text-align: left;
+  border-top: 1px solid rgba(255, 240, 210, 0.1);
+  color: rgba(255, 248, 234, 0.72);
+  font-size: 0.82rem;
+}
+
+.abraham-timeline button:hover {
+  color: var(--white-heaven);
+}
+
+.abraham-timeline li[data-active='true'] .abraham-timeline__title {
+  color: #ffe6b4;
+}
+
+.abraham-timeline__num {
+  font-family: var(--font-label);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  color: rgba(255, 234, 190, 0.5);
+}
+
+.abraham-timeline__title {
+  font-family: var(--font-label);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.abraham-timeline__ref {
+  font-size: 0.66rem;
+  color: rgba(255, 240, 210, 0.42);
+}
+
+/* ---------- Family tree ---------- */
+
+.abraham-family__strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.1rem;
+  margin: 0.4rem 0 1rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid rgba(255, 240, 210, 0.12);
+}
+
+.abraham-family {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(14rem, 1fr);
+  gap: clamp(1rem, 2.4vw, 2rem);
+  align-items: start;
+}
+
+.abraham-family__frame {
+  border: 1px solid rgba(255, 238, 204, 0.18);
+  background: #8d7a58;
+  overflow: hidden;
+}
+
+.abraham-family__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 100 / 76;
+  user-select: none;
+}
+
+.abraham-family__node {
+  cursor: pointer;
+  outline: none;
+}
+
+.abraham-family__node:hover text,
+.abraham-family__node:focus-visible text {
+  fill: #fff6e0;
+}
+
+.abraham-family__legend {
+  margin: 0;
+  padding: 0.5rem 0.7rem;
+  font-family: var(--font-label);
+  font-size: 0.52rem;
+  letter-spacing: 0.08em;
+  color: rgba(30, 24, 14, 0.66);
+  background: rgba(255, 244, 214, 0.3);
+}
+
+.abraham-family__detail {
+  border-top: 1px solid rgba(255, 240, 210, 0.14);
+  padding-top: 0.8rem;
+}
+
+.abraham-family__title {
+  margin: 0.3rem 0 0.3rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.2vw, 1.7rem);
+  color: var(--white-heaven);
+}
+
+.abraham-family__title span {
+  display: block;
+  margin-top: 0.3rem;
+  font-family: var(--font-label);
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 240, 210, 0.45);
+}
+
+.abraham-family__ref {
+  margin: 0;
+  font-size: 0.7rem;
+  color: rgba(255, 240, 210, 0.55);
+}
+
+.abraham-family__body {
+  margin: 0.7rem 0 1rem;
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: rgba(255, 248, 234, 0.78);
+}
+
+.abraham-family__links {
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.abraham-family__edge-ref {
+  display: block;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 240, 210, 0.4);
+}
+
+.abraham-family__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  margin-top: 1rem;
+}
+
+.abraham-family__note {
+  margin: 1rem 0 0;
+  padding: 0.6rem 0.7rem;
+  border-left: 1px solid rgba(255, 222, 158, 0.35);
+  background: rgba(255, 236, 196, 0.04);
+  font-size: 0.74rem;
+  line-height: 1.55;
+  color: rgba(255, 242, 218, 0.66);
+}
+
+/* ---------- Journey map ---------- */
+
+.abraham-map {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(14rem, 1fr);
+  gap: clamp(1rem, 2.4vw, 2rem);
+  margin-top: 1rem;
+  align-items: start;
+}
+
+.abraham-map__frame {
+  position: relative;
+  border: 1px solid rgba(255, 238, 204, 0.18);
+  background: #8d7a58;
+  overflow: hidden;
+}
+
+.abraham-map__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 100 / 72;
+  touch-action: none;
+  user-select: none;
+}
+
+.abraham-map__marker {
+  cursor: pointer;
+  outline: none;
+}
+
+.abraham-map__marker:hover text,
+.abraham-map__marker:focus-visible text {
+  fill: #fff6e0;
+}
+
+.abraham-map__controls {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  display: flex;
+  gap: 0.3rem;
+}
+
+.abraham-map__controls .c-btn {
+  min-width: 2rem;
+  padding: 0.35rem 0.55rem;
+  font-size: 0.62rem;
+}
+
+.abraham-map__caption {
+  position: absolute;
+  left: 0.7rem;
+  bottom: 0.5rem;
+  margin: 0;
+  font-family: var(--font-label);
+  font-size: 0.52rem;
+  letter-spacing: 0.1em;
+  color: rgba(30, 24, 14, 0.62);
+}
+
+.abraham-map__detail {
+  border-top: 1px solid rgba(255, 240, 210, 0.14);
+  padding-top: 0.8rem;
+}
+
+.abraham-map__title {
+  margin: 0.3rem 0 0.3rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.2vw, 1.7rem);
+  color: var(--white-heaven);
+}
+
+.abraham-map__douay,
+.abraham-map__region {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: rgba(255, 240, 210, 0.55);
+}
+
+.abraham-map__body {
+  margin: 0.8rem 0 0;
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: rgba(255, 248, 234, 0.78);
+}
+
+.abraham-map__note {
+  margin: 0.9rem 0;
+  padding: 0.6rem 0.7rem;
+  border-left: 1px solid rgba(255, 222, 158, 0.35);
+  background: rgba(255, 236, 196, 0.04);
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: rgba(255, 242, 218, 0.66);
+}
+
+.abraham-map__refs {
+  list-style: none;
+  margin: 0.3rem 0 0.9rem;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.9rem;
+  font-size: 0.72rem;
+  color: rgba(255, 244, 222, 0.66);
+}
+
+.abraham-map__characters {
+  margin: 0.3rem 0 0.9rem;
+  font-size: 0.78rem;
+  color: rgba(255, 244, 222, 0.7);
+  text-transform: capitalize;
+}
+
+.abraham-map__stories {
+  display: grid;
+  gap: 0.3rem;
+  margin-top: 0.4rem;
+}
+
+.abraham-map__journey {
+  list-style: none;
+  margin: 0.7rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.1rem;
+  max-height: 24rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.abraham-map__step {
+  display: flex;
+  gap: 0.7rem;
+  align-items: baseline;
+  width: 100%;
+  padding: 0.45rem 0.2rem;
+  text-align: left;
+  border-top: 1px solid rgba(255, 240, 210, 0.1);
+  color: rgba(255, 248, 234, 0.72);
+}
+
+.abraham-map__step:hover {
+  color: var(--white-heaven);
+}
+
+.abraham-map__step strong {
+  display: block;
+  font-family: var(--font-label);
+  font-size: 0.64rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.abraham-map__step em {
+  display: block;
+  margin-top: 0.15rem;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-style: italic;
+  color: rgba(255, 240, 210, 0.45);
+}
+
+.abraham-map__step-num {
+  font-family: var(--font-label);
+  font-size: 0.54rem;
+  color: rgba(255, 234, 190, 0.45);
+}
+
+.abraham-map__journey li[data-active='true'] .abraham-map__step {
+  color: #ffe6b4;
+}
+
+.abraham-map__now {
+  margin-top: 0.9rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid rgba(255, 230, 180, 0.22);
+  background: rgba(255, 236, 196, 0.05);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: rgba(255, 248, 232, 0.8);
+}
+
+.abraham-map__now p {
+  margin: 0 0 0.5rem;
+}
+
+.abraham-map__legend {
+  list-style: none;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  color: rgba(255, 244, 222, 0.62);
+}
+
+.abraham-map__legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.abraham-map__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+/* ---------- Explore ---------- */
+
+.abraham-explore {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.abraham-explore[data-hidden='true'] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.abraham-crosshair {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 26px;
+  height: 26px;
+  transform: translate(-50%, -50%);
+}
+
+.abraham-crosshair__dot,
+.abraham-crosshair__ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+
+.abraham-crosshair__dot {
+  width: 4px;
+  height: 4px;
+  background: rgba(255, 246, 226, 0.85);
+}
+
+.abraham-crosshair__ring {
+  width: 22px;
+  height: 22px;
+  border: 1px solid rgba(255, 246, 226, 0.28);
+}
+
+.abraham-hover {
+  position: absolute;
+  top: calc(50% + 2.6rem);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  margin: 0;
+  padding: 0.5rem 0.9rem;
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--white-heaven);
+  background: rgba(16, 14, 10, 0.55);
+  border: 1px solid rgba(255, 240, 210, 0.16);
+  backdrop-filter: blur(6px);
+}
+
+.abraham-hover span {
+  font-size: 0.52rem;
+  letter-spacing: 0.2em;
+  color: rgba(255, 238, 204, 0.55);
+}
+
+.abraham-explore__hint {
+  position: absolute;
+  left: 50%;
+  bottom: 6.4rem;
+  transform: translateX(-50%);
+  margin: 0;
+  font-family: var(--font-label);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 246, 222, 0.42);
+  text-align: center;
+}
+
+.abraham-explore__actions {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  pointer-events: auto;
+}
+
+.abraham-pad {
+  position: absolute;
+  left: var(--gutter);
+  bottom: 2rem;
+  width: 132px;
+  height: 132px;
+  display: none;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 0.2rem;
+  pointer-events: auto;
+}
+
+.abraham-pad__btn {
+  border: 1px solid rgba(255, 240, 210, 0.2);
+  background: rgba(16, 14, 10, 0.45);
+  color: rgba(255, 246, 226, 0.8);
+  font-size: 0.95rem;
+  border-radius: 4px;
+  backdrop-filter: blur(4px);
+}
+
+.abraham-pad__btn--up {
+  grid-area: 1 / 2;
+}
+.abraham-pad__btn--left {
+  grid-area: 2 / 1;
+}
+.abraham-pad__btn--down {
+  grid-area: 3 / 2;
+}
+.abraham-pad__btn--right {
+  grid-area: 2 / 3;
+}
+
+@media (pointer: coarse) {
+  .abraham-pad {
+    display: grid;
+  }
+  .abraham-explore__hint {
+    display: none;
+  }
+}
+
+/* ---------- Tutorial ---------- */
+
+.abraham-tutorial {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--gutter);
+  background: rgba(10, 9, 6, 0.6);
+  backdrop-filter: blur(6px);
+}
+
+.abraham-tutorial__panel {
+  width: min(34rem, 100%);
+  padding: clamp(1.5rem, 4vw, 2.6rem);
+  background: rgba(18, 16, 12, 0.94);
+  border: 1px solid rgba(255, 240, 210, 0.14);
+}
+
+.abraham-tutorial__title {
+  margin: 0.5rem 0 1.4rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  color: var(--white-heaven);
+}
+
+.abraham-tutorial__list {
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+}
+
+.abraham-tutorial__list li {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+}
+
+.abraham-tutorial__num {
+  font-family: var(--font-label);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  color: rgba(255, 234, 190, 0.5);
+  padding-top: 0.2rem;
+}
+
+.abraham-tutorial__list strong {
+  display: block;
+  font-family: var(--font-label);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 242, 214, 0.9);
+}
+
+.abraham-tutorial__list p {
+  margin: 0.25rem 0 0;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: rgba(255, 248, 234, 0.72);
+}
+
+.abraham-tutorial__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.4rem;
+  margin-top: 1.8rem;
+}
+
+/* ---------- Discovery ---------- */
+
+.abraham-discovery {
+  z-index: 20;
+}
+
+.abraham-discovery__verse {
+  margin: 0.8rem 0;
+  padding-left: 0.8rem;
+  border-left: 1px solid rgba(255, 234, 190, 0.28);
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: rgba(255, 248, 232, 0.88);
+}
+
+.abraham-discovery__verse cite {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.56rem;
+  font-style: normal;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 238, 204, 0.5);
+}
+
+.abraham-discovery__ccc {
+  margin: 0.8rem 0 0;
+  font-family: var(--font-label);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 234, 190, 0.55);
+}
+
+/* ---------- Reading extras ---------- */
+
+.abraham-reading__acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.3rem;
+  margin-top: 1.4rem;
+}
+
+.abraham-reading__table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  color: rgba(255, 248, 234, 0.78);
+}
+
+.abraham-reading__table caption {
+  caption-side: bottom;
+  padding-top: 0.7rem;
+  text-align: left;
+  font-size: 0.72rem;
+  color: rgba(255, 240, 210, 0.5);
+}
+
+.abraham-reading__table th,
+.abraham-reading__table td {
+  padding: 0.45rem 0.6rem;
+  border-bottom: 1px solid rgba(255, 240, 210, 0.12);
+  text-align: left;
+}
+
+.abraham-reading__table thead th {
+  font-family: var(--font-label);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 240, 210, 0.5);
+}
+
+.abraham-reading__table tbody th {
+  font-weight: 400;
+  color: #ffe6b4;
+}
+
+.abraham-reading__profile + .abraham-reading__profile {
+  margin-top: 1.6rem;
+}
+
+.abraham-reading__relations {
+  margin: 0.6rem 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: rgba(255, 248, 234, 0.72);
+}
+
+/* ---------- Narrow screens ---------- */
+
+@media (max-width: 900px) {
+  .abraham-chapter {
+    padding-bottom: clamp(9rem, 20vh, 12rem);
+  }
+
+  /* The footer is taller than in Part Four: give it its own ground. */
+  .abraham .c-progress {
+    padding-top: 1.4rem;
+    background: linear-gradient(to top, rgba(8, 7, 4, 0.98) 0%, rgba(8, 7, 4, 0.94) 82%, rgba(8, 7, 4, 0.55) 100%);
+    backdrop-filter: blur(3px);
+  }
+
+  .abraham .c-progress__links {
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+  }
+
+  .abraham .c-progress__controls {
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .abraham .c-progress__links .c-link {
+    white-space: nowrap;
+  }
+
+  .abraham-chapter__hint {
+    display: none;
+  }
+
+  .abraham-promises {
+    grid-template-columns: 1fr;
+  }
+
+  .abraham-panel--wide {
+    width: min(34rem, 96vw);
+  }
+
+  .abraham-family,
+  .abraham-map {
+    grid-template-columns: 1fr;
+  }
+
+  .abraham-map__caption {
+    display: none;
+  }
+
+  .abraham-explore__actions {
+    left: var(--gutter);
+    right: auto;
+    bottom: 1.2rem;
+    max-width: 62%;
+  }
+
+  .abraham-pad {
+    left: auto;
+    right: var(--gutter);
+    bottom: 1.2rem;
+  }
+}
+
+@media (max-width: 620px) {
+  /* Two modes move to the footer on narrow screens; both stay on the keyboard. */
+  .abraham-nav .c-nav__modes .c-btn:nth-child(2),
+  .abraham-nav .c-nav__modes .c-btn:nth-child(5) {
+    display: none;
+  }
+
+  .abraham-nav .c-nav__mark-title {
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+  }
+
+  .abraham-rail .c-rail__label {
+    display: none;
+  }
+
+  .abraham-rail .c-rail__item {
+    padding-inline: 0.15rem;
+  }
+
+  .abraham-map__journey {
+    max-height: none;
+  }
+}

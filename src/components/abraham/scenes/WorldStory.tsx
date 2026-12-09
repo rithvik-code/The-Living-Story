@@ -135,9 +135,9 @@ const SHOTS: Record<number, Shot[]> = {
   ],
   // 19 — the new names
   19: [
-    { at: 0, position: [6, 3.6, -6], target: [0, 1.7, -14], fov: 46 },
-    { at: 0.55, position: [0, 6, 2], target: [0, 2, -18], fov: 48 },
-    { at: 1, position: [-6, 12, 10], target: [0, 3, -30], fov: 52 },
+    { at: 0, position: [11, 7, 4], target: [0, 2, -22], fov: 48 },
+    { at: 0.55, position: [3, 8, -2], target: [0, 2, -24], fov: 50 },
+    { at: 1, position: [-6, 14, 8], target: [0, 3, -32], fov: 54 },
   ],
   // 20 — the sign of the covenant
   20: [
@@ -147,19 +147,19 @@ const SHOTS: Record<number, Shot[]> = {
   ],
   // 21 — three men at Mamre
   21: [
-    { at: 0, position: [14, 7, 6], target: [0, 1.8, -22], fov: 50 },
-    { at: 0.5, position: [8, 4.4, -8], target: [4, 1.7, -20], fov: 46 },
-    { at: 1, position: [4, 3.4, -12], target: [4, 1.6, -20], fov: 43 },
+    { at: 0, position: [18, 9, 8], target: [2, 1.8, -22], fov: 50 },
+    { at: 0.5, position: [11, 6, -4], target: [4, 1.8, -21], fov: 47 },
+    { at: 1, position: [4, 4.8, -9], target: [4, 1.7, -21], fov: 44 },
   ],
   // 22 — the announcement
   22: [
-    { at: 0, position: [8, 4, -10], target: [0, 1.6, -22], fov: 46 },
-    { at: 0.55, position: [2, 3.4, -16], target: [-3, 1.6, -25], fov: 43 },
-    { at: 1, position: [10, 6, -4], target: [-2, 2, -26], fov: 48 },
+    { at: 0, position: [14, 6, 0], target: [0, 2, -23], fov: 47 },
+    { at: 0.55, position: [7, 5, -10], target: [-2, 1.9, -25], fov: 44 },
+    { at: 1, position: [12, 8, 2], target: [-2, 2, -26], fov: 48 },
   ],
   // 23 — the intercession
   23: [
-    { at: 0, position: [6, 3.6, -8], target: [0, 1.8, -18], fov: 46 },
+    { at: 0, position: [10, 5.4, 2], target: [0, 2, -22], fov: 48 },
     { at: 0.55, position: [16, 10, 2], target: [6, 1.4, -40], fov: 50 },
     { at: 1, position: [26, 22, 16], target: [10, 0, -100], fov: 56 },
   ],
@@ -171,9 +171,9 @@ const SHOTS: Record<number, Shot[]> = {
   ],
   // 25 — the birth of Isaac
   25: [
-    { at: 0, position: [12, 8, 8], target: [0, 2, -30], fov: 52 },
-    { at: 0.55, position: [6, 4, -10], target: [0, 1.6, -22], fov: 46 },
-    { at: 1, position: [2, 2.6, -16], target: [0, 1.4, -22], fov: 42 },
+    { at: 0, position: [16, 9, 8], target: [0, 2, -26], fov: 52 },
+    { at: 0.55, position: [8, 3.4, -12], target: [0, 1.2, -22], fov: 44 },
+    { at: 1, position: [2.6, 2.4, -17], target: [0, 1.1, -22], fov: 40 },
   ],
   // 26 — Hagar sent away
   26: [
@@ -183,27 +183,27 @@ const SHOTS: Record<number, Shot[]> = {
   ],
   // 27 — the road to Moriah
   27: [
-    { at: 0, position: [-10, 8, 10], target: [-2, 3, -24], fov: 50 },
-    { at: 0.55, position: [-4, 5, -10], target: [0, 2, -28], fov: 46 },
-    { at: 1, position: [8, 14, -6], target: [0, 6, -60], fov: 52 },
+    { at: 0, position: [-10, 14, 10], target: [-2, 4, -24], fov: 50 },
+    { at: 0.55, position: [-4, 9, -10], target: [0, 3, -28], fov: 46 },
+    { at: 1, position: [8, 18, -6], target: [0, 8, -60], fov: 52 },
   ],
   // 28 — the test
   28: [
-    { at: 0, position: [8, 4.6, -16], target: [0, 2, -30], fov: 46 },
-    { at: 0.55, position: [4, 3.4, -22], target: [0, 1.8, -30], fov: 43 },
-    { at: 1, position: [10, 6, -24], target: [4, 1, -34], fov: 45 },
+    { at: 0, position: [8, 13, -4], target: [-1, 4, -28], fov: 48 },
+    { at: 0.55, position: [3, 10, -14], target: [0, 3.6, -29], fov: 45 },
+    { at: 1, position: [11, 12, -18], target: [4, 2.6, -32], fov: 46 },
   ],
   // 29 — the oath
   29: [
-    { at: 0, position: [4, 4, -22], target: [0, 2, -32], fov: 45 },
-    { at: 0.55, position: [0, 12, 0], target: [0, 4, -50], fov: 52 },
-    { at: 1, position: [0, 34, 24], target: [0, 4, -120], fov: 58 },
+    { at: 0, position: [4, 10, -22], target: [0, 4, -32], fov: 45 },
+    { at: 0.55, position: [0, 17, 0], target: [0, 4, -50], fov: 52 },
+    { at: 1, position: [0, 40, 24], target: [0, 4, -120], fov: 58 },
   ],
   // 30 — Sarah, and the cave
   30: [
-    { at: 0, position: [4, 4, -8], target: [-6, 1.6, -24], fov: 48 },
-    { at: 0.55, position: [-6, 3.4, -18], target: [-14, 1.4, -34], fov: 45 },
-    { at: 1, position: [-18, 10, -6], target: [-6, 1, -44], fov: 52 },
+    { at: 0, position: [8, 6, -4], target: [-8, 2, -28], fov: 50 },
+    { at: 0.55, position: [-2, 4.6, -16], target: [-13, 1.6, -34], fov: 46 },
+    { at: 1, position: [-18, 12, -4], target: [-6, 1, -44], fov: 54 },
   ],
   // 31 — Rebekah at the well
   31: [

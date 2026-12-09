@@ -1,5 +1,4 @@
 import { useMemo } from 'react'
-import * as THREE from 'three'
 import { Trees } from '../../creation/shared/Trees'
 import { Clouds } from '../../creation/shared/Clouds'
 import { Birds } from '../../creation/shared/Birds'

@@ -245,9 +245,12 @@ export function AfterEdenChapterSection({ chapter }: { chapter: AfterEdenChapter
             <p className="after-closing__text">
               The city is behind them and the road is open. Genesis turns next to a
               family in Mesopotamia, and to a call that begins the story of Israel.
-              That chapter has not been built yet.
             </p>
             <div className="after-closing__actions">
+              <a className="cta" href="#abraham" data-cursor="Continue to Abraham">
+                <span className="cta__dot" aria-hidden="true" />
+                Continue to Abraham and the Promise
+              </a>
               <button type="button" className="c-link" onClick={() => goToChapter(0)}>
                 Return to the beginning
               </button>

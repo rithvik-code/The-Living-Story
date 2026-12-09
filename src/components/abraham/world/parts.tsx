@@ -23,7 +23,7 @@ export function WorldShell({
   palette,
   heightAt,
   waterLevel,
-  size = 520,
+  size = 760,
   segments = 120,
   night = false,
 }: {
@@ -37,26 +37,26 @@ export function WorldShell({
   return (
     <>
       <color attach="background" args={[palette.fog]} />
-      <fogExp2 attach="fog" args={[palette.fog, palette.fogDensity]} />
+      <fogExp2 attach="fog" args={[palette.fog, palette.fogDensity * 0.8]} />
 
       <SkyDome
         top={palette.skyTop}
         bottom={palette.skyBottom}
-        glow={palette.accent}
+        glow={night ? '#8fa4c8' : palette.accent}
         glowDir={[palette.sunPosition[0] / 90, 0.2, -1]}
-        glowStrength={night ? 0.5 : 1}
-        radius={420}
+        glowStrength={night ? 0.24 : 1}
+        radius={460}
       />
 
       <hemisphereLight args={[palette.hemiSky, palette.hemiGround, palette.hemiIntensity]} />
       <directionalLight position={palette.sunPosition} color={palette.sun} intensity={palette.sunIntensity} />
-      <ambientLight intensity={night ? 0.12 : 0.2} color={palette.hemiSky} />
+      <ambientLight intensity={night ? 0.14 : 0.3} color={palette.hemiSky} />
 
       <Glow
         position={[palette.sunPosition[0] * 0.7, 52, palette.sunPosition[2] - 60]}
         scale={palette.glowScale}
         color={palette.accent}
-        opacity={night ? 0.18 : 0.3}
+        opacity={night ? 0.08 : 0.3}
       />
 
       <Terrain size={size} segments={segments} heightAt={heightAt} colors={palette.ground} waterLevel={waterLevel} />
