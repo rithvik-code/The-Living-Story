@@ -6,9 +6,9 @@ import { Clouds } from '../../creation/shared/Clouds'
 import { Motes } from '../../creation/shared/Motes'
 import { Starfield } from '../../creation/shared/Starfield'
 import { Glow } from '../../creation/shared/Glow'
-import { DryGrass, Rocks } from '../../afterEden/world/common'
+import { Rocks } from '../../afterEden/world/common'
 import { useQuality } from '../../../lib/hooks/useQuality'
-import { WorldShell, Person, Spot, StandingStone, type JacobWorldProps } from './parts'
+import { WorldShell, Person, Spot, JacobGrass, StandingStone, type JacobWorldProps } from './parts'
 import { bethelHeight, BETHEL_MOODS, BETHEL_LEVEL } from './terrain'
 
 const STEPS = 30
@@ -135,11 +135,12 @@ export function BethelWorld({ mood, interactive = false, onDiscover, onProfile, 
         avoid={(x, z) => Math.abs(x) < 18 && z > -50 && z < -10}
       />
 
-      <DryGrass
+      <JacobGrass
         heightAt={bethelHeight}
         count={high ? 300 : 180}
         spread={280}
         color={dawn ? '#efe3b2' : '#b3ab88'}
+        night={!dawn}
         height={0.5}
         seed={223}
         avoid={(x, z) => Math.abs(x) < 12 && z > -48 && z < 14}

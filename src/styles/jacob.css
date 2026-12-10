@@ -1132,6 +1132,15 @@ a.cta {
   color: rgba(255, 248, 234, 0.72);
 }
 
+/* ---------- Cinematic mode ---------- */
+
+.jacob[data-chrome='false'] .c-nav,
+.jacob[data-chrome='false'] .c-rail,
+.jacob[data-chrome='false'] .c-progress {
+  opacity: 0;
+  pointer-events: none;
+}
+
 /* ---------- Narrow screens ---------- */
 
 @media (max-width: 900px) {

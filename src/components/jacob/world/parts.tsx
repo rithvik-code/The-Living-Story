@@ -5,7 +5,7 @@ import { Glow } from '../../creation/shared/Glow'
 import { makeNoise } from '../../creation/shared/noise'
 import { setHover } from '../../../lib/jacob/jacobStore'
 import type { JacobProfileId } from '../../../data/jacobPeople'
-import { Marker } from '../../afterEden/world/common'
+import { Marker, Instanced, type Placement } from '../../afterEden/world/common'
 
 /**
  * The shared pieces of Genesis 25–36. Architecture, wells, fields and the
@@ -82,6 +82,68 @@ export function JacobWell({
       <Glow position={[0, 1.35, 0]} scale={2.2} color={accent} opacity={0.18} />
     </group>
   )
+}
+
+/**
+ * Pale dry grass. The shared Part 05 grass multiplies two olive tints into a
+ * near-black card; here the instance colours are already straw-pale, so the
+ * clumps read as stubble instead of dark rectangles.
+ */
+export function JacobGrass({
+  heightAt,
+  count = 500,
+  spread = 290,
+  seed = 41,
+  height = 0.5,
+  color = '#ffffff',
+  night = false,
+  avoid,
+  center = [0, 0] as [number, number],
+}: {
+  heightAt: (x: number, z: number) => number
+  count?: number
+  spread?: number
+  seed?: number
+  height?: number
+  color?: string
+  night?: boolean
+  avoid?: (x: number, z: number) => boolean
+  center?: [number, number]
+}) {
+  const geometry = useMemo(() => {
+    const plane = new THREE.PlaneGeometry(0.5, height)
+    plane.translate(0, height / 2, 0)
+    return plane
+  }, [height])
+
+  const material = useMemo(() => {
+    const base = new THREE.Color(color)
+    if (night) base.multiplyScalar(0.22)
+    return new THREE.MeshBasicMaterial({
+      color: base,
+      side: THREE.DoubleSide,
+    })
+  }, [color, night])
+
+  const placements = useMemo(() => {
+    const random = makeNoise(seed)
+    const list: Placement[] = []
+    for (let i = 0; i < count; i += 1) {
+      const x = center[0] + (random(i * 0.31, 4.2) - 0.5) * spread
+      const z = center[1] + (random(2.7, i * 0.19) - 0.5) * spread
+      if (avoid && avoid(x, z)) continue
+      const y = heightAt(x, z)
+      list.push({
+        p: [x, y, z],
+        s: 0.55 + random(i * 0.7, 1.3) * 0.9,
+        rot: random(i * 1.7, 6.2) * Math.PI * 2,
+        color: random(i * 2.1, 3.1) > 0.55 ? '#c9b87c' : '#a89a60',
+      })
+    }
+    return list
+  }, [count, spread, heightAt, seed, avoid, center])
+
+  return <Instanced geometry={geometry} material={material} placements={placements} />
 }
 
 /** A person in the world: a symbolic figure, never a portrait. */

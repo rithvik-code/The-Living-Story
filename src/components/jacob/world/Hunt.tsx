@@ -4,9 +4,9 @@ import { Clouds } from '../../creation/shared/Clouds'
 import { Birds } from '../../creation/shared/Birds'
 import { Motes } from '../../creation/shared/Motes'
 import { Glow } from '../../creation/shared/Glow'
-import { DryGrass, Rocks } from '../../afterEden/world/common'
+import { Rocks } from '../../afterEden/world/common'
 import { useQuality } from '../../../lib/hooks/useQuality'
-import { WorldShell, Person, Spot, Tent, Flock, type JacobWorldProps } from './parts'
+import { WorldShell, Person, Spot, JacobGrass, Tent, Flock, type JacobWorldProps } from './parts'
 import { huntHeight, HUNT_MOODS, HUNT_LEVEL } from './terrain'
 
 /**
@@ -50,7 +50,7 @@ export function HuntWorld({ mood, interactive = false, onDiscover, onProfile, on
         avoid={(x, z) => Math.abs(x) < 16 && z > -30 && z < -6}
       />
 
-      <DryGrass
+      <JacobGrass
         heightAt={huntHeight}
         count={high ? 520 : 280}
         spread={300}

@@ -17,6 +17,7 @@ import { EdenExperience } from './components/eden/EdenExperience'
 import { AfterEdenExperience } from './components/afterEden/AfterEdenExperience'
 import { AbrahamExperience } from './components/abraham/AbrahamExperience'
 import { JacobExperience } from './components/jacob/JacobExperience'
+import { JosephExperience } from './components/joseph/JosephExperience'
 
 /**
  * Three experiences share one foundation:
@@ -26,6 +27,7 @@ import { JacobExperience } from './components/jacob/JacobExperience'
  *  - the world after Eden (Part Four), reached at #after-eden
  *  - Abraham and the Promise (Part Five), reached at #abraham
  *  - Isaac, Jacob and Esau (Part Six), reached at #jacob
+ *  - Joseph (Part Four, Subpart 04E), reached at #joseph
  */
 function useRoute(): string {
   const [route, setRoute] = useState(() =>
@@ -96,6 +98,10 @@ export default function App() {
 
   if (route === 'jacob') {
     return <JacobExperience />
+  }
+
+  if (route === 'joseph') {
+    return <JosephExperience />
   }
 
   return <ThresholdView />

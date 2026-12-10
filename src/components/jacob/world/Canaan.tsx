@@ -4,12 +4,13 @@ import { Clouds } from '../../creation/shared/Clouds'
 import { Birds } from '../../creation/shared/Birds'
 import { Motes } from '../../creation/shared/Motes'
 import { Glow } from '../../creation/shared/Glow'
-import { DryGrass, Rocks } from '../../afterEden/world/common'
+import { Rocks } from '../../afterEden/world/common'
 import { useQuality } from '../../../lib/hooks/useQuality'
 import {
   WorldShell,
   Person,
   Spot,
+  JacobGrass,
   Altar,
   JacobWell,
   Town,
@@ -66,11 +67,12 @@ export function CanaanWorld({ mood, interactive = false, onDiscover, onProfile, 
         avoid={(x, z) => Math.abs(x) < 22 && z > -34 && z < 0}
       />
 
-      <DryGrass
+      <JacobGrass
         heightAt={canaanHeight}
         count={high ? 520 : 280}
         spread={300}
         color={mood >= 8 ? '#cbbd8a' : '#efe3b2'}
+        night={night}
         height={0.4}
         seed={131}
         avoid={(x, z) => Math.abs(x) < 14 && z > -32 && z < 14}

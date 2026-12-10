@@ -4,9 +4,9 @@ import { Birds } from '../../creation/shared/Birds'
 import { Motes } from '../../creation/shared/Motes'
 import { Starfield } from '../../creation/shared/Starfield'
 import { Glow } from '../../creation/shared/Glow'
-import { DryGrass, Rocks } from '../../afterEden/world/common'
+import { Rocks } from '../../afterEden/world/common'
 import { useQuality } from '../../../lib/hooks/useQuality'
-import { WorldShell, Person, Camel, Spot, type JacobWorldProps } from './parts'
+import { WorldShell, Person, Camel, Spot, JacobGrass, type JacobWorldProps } from './parts'
 import { roadHeight, ROAD_MOODS, ROAD_LEVEL } from './terrain'
 
 /**
@@ -41,11 +41,12 @@ export function RoadWorld({ mood, interactive = false, onDiscover, onProfile, on
         avoid={(x, z) => Math.abs(x) < 14 && z > -40 && z < -6}
       />
 
-      <DryGrass
+      <JacobGrass
         heightAt={roadHeight}
         count={high ? 420 : 240}
         spread={300}
         color={night ? '#c9bf96' : '#efe3b2'}
+        night={night}
         height={0.5}
         seed={211}
         avoid={(x, z) => Math.abs(x) < 8 && z > -60 && z < 16}

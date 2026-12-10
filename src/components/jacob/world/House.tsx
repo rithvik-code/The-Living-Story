@@ -3,9 +3,9 @@ import { Trees } from '../../creation/shared/Trees'
 import { Clouds } from '../../creation/shared/Clouds'
 import { Motes } from '../../creation/shared/Motes'
 import { Glow } from '../../creation/shared/Glow'
-import { DryGrass, Rocks } from '../../afterEden/world/common'
+import { Rocks } from '../../afterEden/world/common'
 import { useQuality } from '../../../lib/hooks/useQuality'
-import { WorldShell, Person, Spot, House, Tent, Field, Flock, type JacobWorldProps } from './parts'
+import { WorldShell, Person, Spot, JacobGrass, House, Tent, Field, Flock, type JacobWorldProps } from './parts'
 import { houseHeight, HOUSE_MOODS, HOUSE_LEVEL } from './terrain'
 
 /**
@@ -49,11 +49,12 @@ export function HouseWorld({ mood, interactive = false, onDiscover, onProfile, o
         avoid={(x, z) => Math.abs(x) < 20 && z > -32 && z < -8}
       />
 
-      <DryGrass
+      <JacobGrass
         heightAt={houseHeight}
         count={high ? 360 : 200}
         spread={260}
         color={night ? '#c9bf96' : '#efe3b2'}
+        night={night}
         height={0.5}
         seed={191}
         avoid={(x, z) => Math.abs(x) < 14 && z > -30 && z < 14}

@@ -4,9 +4,9 @@ import { Clouds } from '../../creation/shared/Clouds'
 import { Birds } from '../../creation/shared/Birds'
 import { Motes } from '../../creation/shared/Motes'
 import { Glow } from '../../creation/shared/Glow'
-import { DryGrass, Rocks } from '../../afterEden/world/common'
+import { Rocks } from '../../afterEden/world/common'
 import { useQuality } from '../../../lib/hooks/useQuality'
-import { WorldShell, Person, Spot, Camp, Flock, StoneHeap, type JacobWorldProps } from './parts'
+import { WorldShell, Person, Spot, JacobGrass, Camp, Flock, StoneHeap, type JacobWorldProps } from './parts'
 import { seirHeight, SEIR_MOODS, SEIR_LEVEL } from './terrain'
 
 /**
@@ -50,7 +50,7 @@ export function SeirWorld({ mood, interactive = false, onDiscover, onProfile, on
         avoid={(x, z) => Math.abs(x) < 18 && z > -34 && z < -6}
       />
 
-      <DryGrass
+      <JacobGrass
         heightAt={seirHeight}
         count={high ? 300 : 180}
         spread={280}

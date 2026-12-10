@@ -6,9 +6,9 @@ import { Clouds } from '../../creation/shared/Clouds'
 import { Motes } from '../../creation/shared/Motes'
 import { Starfield } from '../../creation/shared/Starfield'
 import { Glow } from '../../creation/shared/Glow'
-import { DryGrass, Rocks } from '../../afterEden/world/common'
+import { Rocks } from '../../afterEden/world/common'
 import { useQuality } from '../../../lib/hooks/useQuality'
-import { WorldShell, Person, Spot, type JacobWorldProps } from './parts'
+import { WorldShell, Person, Spot, JacobGrass, type JacobWorldProps } from './parts'
 import { jabbokHeight, JABBOK_MOODS, JABBOK_LEVEL } from './terrain'
 
 /**
@@ -116,11 +116,12 @@ export function JabbokWorld({ mood, interactive = false, onDiscover, onProfile, 
         avoid={(x, z) => Math.abs(x - 2) < 18 && z > -60 && z < 0}
       />
 
-      <DryGrass
+      <JacobGrass
         heightAt={jabbokHeight}
         count={high ? 520 : 280}
         spread={300}
         color={dawn ? '#efe3b2' : '#a3a181'}
+        night={!dawn}
         height={0.5}
         seed={257}
         avoid={(x, z) => Math.abs(x - 2) < 9 && z > -60 && z < 14}
