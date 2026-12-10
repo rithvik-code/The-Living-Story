@@ -559,7 +559,7 @@ export const JOSEPH_CHAPTERS: JosephChapter[] = [
     verseRef: 'Genesis 39:21–40:4',
     quote: verse(39, 21).text,
     quoteRef: 'Genesis 39:21',
-    verses: V(39, 21, 22, 23, 40, 1, 2, 3, 4),
+    verses: [...V(39, 21, 22, 23), ...V(40, 1, 2, 3, 4)],
     commentary: [
       'The story does not say that Joseph’s circumstances became easy. It says that the Lord was with him and gave him favour with the keeper of the prison. He is still a prisoner, and he is not alone.',
       'Two royal servants are committed to his care, the cupbearer and the baker. They are the first link between the prison and the palace, though neither of them knows it yet.',

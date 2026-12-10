@@ -18,6 +18,7 @@ import { AfterEdenExperience } from './components/afterEden/AfterEdenExperience'
 import { AbrahamExperience } from './components/abraham/AbrahamExperience'
 import { JacobExperience } from './components/jacob/JacobExperience'
 import { JosephExperience } from './components/joseph/JosephExperience'
+import { GenesisIndexExperience } from './components/genesis/GenesisIndexExperience'
 
 /**
  * Three experiences share one foundation:
@@ -102,6 +103,10 @@ export default function App() {
 
   if (route === 'joseph') {
     return <JosephExperience />
+  }
+
+  if (route === 'genesis-complete' || route.startsWith('genesis-complete/')) {
+    return <GenesisIndexExperience />
   }
 
   return <ThresholdView />
