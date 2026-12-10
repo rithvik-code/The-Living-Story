@@ -1205,15 +1205,41 @@ a.cta {
 }
 
 @media (max-width: 620px) {
-  /* Two modes move to the footer on narrow screens; both stay on the keyboard. */
-  .joseph-nav .c-nav__modes .c-btn:nth-child(2),
-  .joseph-nav .c-nav__modes .c-btn:nth-child(5) {
-    display: none;
+  /* The modes become one swipeable strip; every mode stays reachable. */
+  .joseph-nav {
+    gap: 0.6rem;
+  }
+
+  .joseph-nav .c-nav__mark {
+    flex: 0 0 auto;
+    max-width: 42%;
   }
 
   .joseph-nav .c-nav__mark-title {
-    font-size: 0.8rem;
-    letter-spacing: 0.12em;
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+  }
+
+  .joseph-nav .c-nav__mark-sub {
+    display: none;
+  }
+
+  .joseph-nav .c-nav__modes {
+    flex: 1 1 auto;
+    min-width: 0;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.15rem;
+  }
+
+  .joseph-nav .c-nav__modes::-webkit-scrollbar {
+    display: none;
+  }
+
+  .joseph-nav .c-nav__modes .c-btn {
+    flex: 0 0 auto;
   }
 
   .joseph-rail .c-rail__label {

@@ -15,7 +15,7 @@ import '../../styles/genesis.css'
  * The whole of Genesis, gathered in one place.
  *
  * This page does not retell the stories. It is the index, the map and the
- * reading room for the five experiences that already exist, and it names the
+ * reading room for the six experiences that already exist, and it names the
  * passages that were not built as scenes.
  */
 export function GenesisIndexExperience() {
@@ -25,15 +25,22 @@ export function GenesisIndexExperience() {
     window.scrollTo(0, 0)
     document.body.classList.remove('is-reading', 'is-exploring')
     document.body.style.overflow = ''
+    genesisIndex.set({ movement: null, reading: null, catholic: false })
 
-    const hash = window.location.hash.replace('#', '')
-    const match = hash.match(/^genesis-complete\/(\d+)$/)
-    if (match) {
-      const chapter = Math.min(50, Math.max(1, Number(match[1])))
-      openReading(chapter)
+    const openFromHash = () => {
+      const hash = window.location.hash.replace('#', '')
+      const match = hash.match(/^genesis-complete\/(\d+)$/)
+      if (match) {
+        const chapter = Math.min(50, Math.max(1, Number(match[1])))
+        openReading(chapter)
+      }
     }
 
+    openFromHash()
+    window.addEventListener('hashchange', openFromHash)
+
     return () => {
+      window.removeEventListener('hashchange', openFromHash)
       document.body.style.overflow = ''
     }
   }, [])

@@ -35,7 +35,13 @@ export function GenesisReading({ chapter }: { chapter: number }) {
     close.current?.focus()
     document.body.style.overflow = 'hidden'
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') closeReading()
+      const target = event.target instanceof Element ? event.target : null
+      const editing = Boolean(target?.closest('input, select, textarea, [contenteditable="true"]'))
+      if (event.key === 'Escape') {
+        closeReading()
+        return
+      }
+      if (editing) return
       if (event.key === 'ArrowRight' && chapter < 50) openReading(chapter + 1)
       if (event.key === 'ArrowLeft' && chapter > 1) openReading(chapter - 1)
     }

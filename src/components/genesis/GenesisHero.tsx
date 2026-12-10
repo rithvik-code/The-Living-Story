@@ -33,7 +33,7 @@ export function GenesisHero() {
         </h1>
 
         <p className="gx-hero__sub">
-          From the beginning of creation to the family of Israel in Egypt — one book, told in five
+          From the beginning of creation to the family of Israel in Egypt — one book, told in six
           connected experiences and gathered here into a single index.
         </p>
 

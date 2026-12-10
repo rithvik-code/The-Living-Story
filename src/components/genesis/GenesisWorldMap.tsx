@@ -97,6 +97,7 @@ export function GenesisWorldMap() {
                     }
                   }}
                 >
+                  <circle cx={item.point.x} cy={item.point.y * 0.72} r={3.2} fill="transparent" />
                   <circle
                     cx={item.point.x}
                     cy={item.point.y * 0.72}
@@ -110,6 +111,7 @@ export function GenesisWorldMap() {
                     y={item.point.y * 0.72 + 0.9}
                     className="gx-map__label"
                     data-on={onRoute}
+                    data-selected={selected}
                   >
                     {item.name}
                   </text>

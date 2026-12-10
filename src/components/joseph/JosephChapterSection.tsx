@@ -377,6 +377,9 @@ export function JosephChapterSection({ chapter }: { chapter: JosephChapter }) {
               begun here.
             </p>
             <div className="joseph-closing__actions">
+              <a className="c-btn" href="#genesis-complete">
+                Genesis — the complete journey
+              </a>
               <a className="c-link" href="#genesis">
                 Creation
               </a>

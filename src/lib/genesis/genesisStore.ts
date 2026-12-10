@@ -62,7 +62,12 @@ export const openReading = (chapter: number, catholic = false) => {
   }
 }
 
-export const closeReading = () => genesisIndex.set({ reading: null, catholic: false })
+export const closeReading = () => {
+  genesisIndex.set({ reading: null, catholic: false })
+  if (typeof window !== 'undefined' && /^#genesis-complete\/\d+$/.test(window.location.hash)) {
+    history.replaceState(null, '', '#genesis-complete')
+  }
+}
 
 export const setCatholic = (catholic: boolean) => genesisIndex.set({ catholic })
 

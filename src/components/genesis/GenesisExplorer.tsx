@@ -172,7 +172,9 @@ function Stories() {
 function People() {
   const [query, setQuery] = useState('')
   const [selectedId, setSelectedId] = useState<string>('adam')
-  const [tree, setTree] = useState(true)
+  const [tree, setTree] = useState(() =>
+    typeof window === 'undefined' ? true : window.innerWidth >= 720,
+  )
   const selected = GENESIS_PERSON_BY_ID[selectedId] ?? GENESIS_PEOPLE[0]
 
   const people = useMemo(() => {
@@ -251,7 +253,9 @@ function PersonDetail({
     note: string
   }>
 }) {
-  const story = GENESIS_STORY_BY_ID[GENESIS_PEOPLE.find((p) => p.id === person.id)?.experience.replace('#', '') ?? '']
+  const story = Object.values(GENESIS_STORY_BY_ID).find(
+    (item) => item.status === 'implemented' && item.route === person.experience,
+  )
   const nameOf = (id: string) => GENESIS_PERSON_BY_ID[id]?.name ?? (id === 'david' ? 'David (later Scripture)' : id)
 
   return (

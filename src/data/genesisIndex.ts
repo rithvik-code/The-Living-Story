@@ -1099,7 +1099,7 @@ export interface GenesisOverlap {
 }
 
 /**
- * The five experiences overlap at their seams. This list is the editorial
+ * The six experiences overlap at their seams. This list is the editorial
  * answer to “which chapter belongs to which story”, so no event is told twice
  * as if it were two events.
  */

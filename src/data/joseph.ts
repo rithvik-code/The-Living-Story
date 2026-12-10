@@ -771,7 +771,7 @@ export const JOSEPH_CHAPTERS: JosephChapter[] = [
     verseRef: 'Genesis 41:53–42:5',
     quote: verse(41, 56).text,
     quoteRef: 'Genesis 41:56',
-    verses: V(41, 53, 54, 55, 56, 57, 42, 1, 2, 3, 4, 5),
+    verses: [...V(41, 53, 54, 55, 56, 57), ...V(42, 1, 2, 3, 4, 5)],
     commentary: [
       'The seven years of plenty end, and the famine comes as the dream said. Joseph opens the barns and sells to Egypt, and all the provinces come to buy.',
       'In Canaan Jacob sends ten of his sons to Egypt for grain, keeping Benjamin at home. The text does not say Jacob suspected the danger; it says he was afraid of losing another son.',
@@ -1034,7 +1034,10 @@ export const JOSEPH_CHAPTERS: JosephChapter[] = [
     verseRef: 'Genesis 48:1–49:28',
     quote: verse(48, 20).text,
     quoteRef: 'Genesis 48:20',
-    verses: V(48, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 49, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28),
+    verses: [
+      ...V(48, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22),
+      ...V(49, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28),
+    ],
     commentary: [
       'Jacob adopts Joseph’s two sons, Ephraim and Manasseh, and crosses his hands so that the younger receives the greater blessing. Joseph tries to correct him; Jacob refuses.',
       'Then he gathers his twelve sons and speaks to each one. Some are blessed, some are rebuked, and the future of the tribes is held in words that are often dark. Judah receives the promise of the sceptre and the expectation of nations.',
@@ -1060,7 +1063,7 @@ export const JOSEPH_CHAPTERS: JosephChapter[] = [
     verseRef: 'Genesis 49:29–50:14',
     quote: verse(49, 33).text,
     quoteRef: 'Genesis 49:33',
-    verses: V(49, 29, 30, 31, 33, 50, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14),
+    verses: [...V(49, 29, 30, 31, 33), ...V(50, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14)],
     commentary: [
       'Jacob commands that he be buried in the cave of Machpelah, with Abraham and Sarah, Isaac and Rebekah, and Leah. Then he draws up his feet and dies.',
       'Joseph falls on his father’s face and weeps. The body is embalmed, mourned seventy days, and carried in a great procession to Canaan. The burial ties the family to the land of the promise even as they live in Egypt.',

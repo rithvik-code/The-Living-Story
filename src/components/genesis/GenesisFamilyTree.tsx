@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import {
-  BOND_LABEL,
   GENESIS_BONDS,
   GENESIS_FAMILY_LAYOUT,
   GENESIS_FAMILY_ROWS,
@@ -42,6 +41,7 @@ export function GenesisFamilyTree({ selectedId, onSelect }: Props) {
   const [showBonds, setShowBonds] = useState(true)
   const drag = useRef<{ x: number; y: number; px: number; py: number } | null>(null)
   const wheelRef = useRef<HTMLDivElement>(null)
+  const viewportRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const node = wheelRef.current
@@ -54,11 +54,6 @@ export function GenesisFamilyTree({ selectedId, onSelect }: Props) {
     node.addEventListener('wheel', onWheel, { passive: false })
     return () => node.removeEventListener('wheel', onWheel)
   }, [])
-
-  useEffect(() => {
-    setZoom(0.62)
-    setPan({ x: 0, y: 0 })
-  }, [selectedId === null])
 
   const nodeAt = (id: string) => {
     const point = GENESIS_FAMILY_LAYOUT[id]
@@ -102,6 +97,18 @@ export function GenesisFamilyTree({ selectedId, onSelect }: Props) {
     setHiddenRows(new Set())
   }
 
+  const fit = () => {
+    const node = viewportRef.current
+    if (!node) return
+    const scale = Math.min((node.clientWidth - 16) / W, (node.clientHeight - 16) / H, 1)
+    const next = Math.max(0.22, Number(scale.toFixed(3)))
+    setZoom(next)
+    setPan({
+      x: Math.max(0, (node.clientWidth - W * next) / 2),
+      y: Math.max(0, (node.clientHeight - H * next) / 2),
+    })
+  }
+
   return (
     <div className="gx-tree" ref={wheelRef}>
       <div className="gx-tree__bar">
@@ -121,6 +128,9 @@ export function GenesisFamilyTree({ selectedId, onSelect }: Props) {
           <button type="button" className="gx-icon" onClick={() => zoomBy(0.1)} aria-label="Zoom in">
             +
           </button>
+          <button type="button" className="gx-icon gx-icon--wide" onClick={fit}>
+            Fit all
+          </button>
           <button type="button" className="gx-icon gx-icon--wide" onClick={reset}>
             Reset
           </button>
@@ -137,6 +147,7 @@ export function GenesisFamilyTree({ selectedId, onSelect }: Props) {
 
       <div
         className="gx-tree__viewport"
+        ref={viewportRef}
         onPointerDown={(event) => {
           if ((event.target as HTMLElement).closest('button')) return
           drag.current = { x: event.clientX, y: event.clientY, px: pan.x, py: pan.y }
