@@ -666,7 +666,7 @@ export const GENESIS_THEMES: GenesisTheme[] = [
     title: 'Creation',
     summary: 'God makes the world, sees it as good, and gives it order, fruitfulness and rest.',
     connections: [
-      { type: 'direct', label: 'The six days and the seventh', reference: 'Genesis 1–2:3', story: 'creation', note: 'The chapter presents the world as God’s deliberate work, not as a accident or a rival power.' },
+      { type: 'direct', label: 'The six days and the seventh', reference: 'Genesis 1–2:3', story: 'creation', note: 'The chapter presents the world as God’s deliberate work, not as an accident or a rival power.' },
       { type: 'wider', label: 'Creation in the Psalms', reference: 'Psalm 8 · Psalm 104', story: 'creation', note: 'The Psalms return to creation as a reason for praise and as the setting of human dignity.' },
       { type: 'catholic', label: 'Creation and the Creator', reference: 'CCC 279–289', story: 'creation', note: 'The Church teaches that the world is good, created from nothing, and ordered to God’s glory.' },
     ],
