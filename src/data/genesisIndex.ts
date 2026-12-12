@@ -820,7 +820,7 @@ export const GENESIS_COMPLETION = {
     second: 'BUT THEIR STORY WAS FAR FROM OVER.',
     title: 'THE BOOK OF EXODUS',
     subtitle: 'MOSES. FREEDOM. COVENANT. THE PROMISED LAND.',
-    note: 'A teaser only. Moses, the plagues, the Exodus, Sinai and the promised land have not been built in this stage.',
+    note: 'Part 05A begins here: Moses, from Egypt to the burning bush. The plagues, the Passover, the sea and Sinai remain ahead.',
   },
 } as const
 

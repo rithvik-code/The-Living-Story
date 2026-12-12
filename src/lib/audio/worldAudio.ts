@@ -47,6 +47,61 @@ const BABEL_TONES: Array<{ cutoff: number; wind: number; rain: number }> = [
   { cutoff: 620, wind: 0.18, rain: 0 },
 ]
 
+/**
+ * Exodus 1–6 has four soundscapes, passed as act 4–7:
+ * Egypt (dry, pressed, little wind), Madian (open desert wind),
+ * Horeb (thin air, a wide sky) and the return (tension, low and close).
+ */
+const EXODUS_ROOTS: Record<number, number[]> = {
+  4: [110.0, 110.0, 103.83, 98.0, 92.5, 87.31, 82.41, 98.0],
+  5: [146.83, 138.59, 130.81, 123.47, 116.54, 110.0, 103.83, 123.47],
+  6: [164.81, 155.56, 146.83, 138.59, 130.81, 123.47, 116.54, 138.59],
+  7: [98.0, 98.0, 92.5, 87.31, 82.41, 77.78, 73.42, 87.31],
+}
+
+const EXODUS_TONES: Record<number, Array<{ cutoff: number; wind: number; rain: number }>> = {
+  4: [
+    { cutoff: 420, wind: 0.08, rain: 0 },
+    { cutoff: 460, wind: 0.1, rain: 0 },
+    { cutoff: 400, wind: 0.12, rain: 0 },
+    { cutoff: 360, wind: 0.1, rain: 0 },
+    { cutoff: 340, wind: 0.08, rain: 0 },
+    { cutoff: 380, wind: 0.1, rain: 0 },
+    { cutoff: 440, wind: 0.12, rain: 0 },
+    { cutoff: 500, wind: 0.14, rain: 0 },
+  ],
+  5: [
+    { cutoff: 640, wind: 0.3, rain: 0 },
+    { cutoff: 680, wind: 0.34, rain: 0 },
+    { cutoff: 600, wind: 0.28, rain: 0 },
+    { cutoff: 560, wind: 0.36, rain: 0 },
+    { cutoff: 520, wind: 0.32, rain: 0 },
+    { cutoff: 580, wind: 0.3, rain: 0 },
+    { cutoff: 620, wind: 0.26, rain: 0 },
+    { cutoff: 700, wind: 0.22, rain: 0 },
+  ],
+  6: [
+    { cutoff: 900, wind: 0.1, rain: 0 },
+    { cutoff: 860, wind: 0.12, rain: 0 },
+    { cutoff: 780, wind: 0.08, rain: 0 },
+    { cutoff: 700, wind: 0.06, rain: 0 },
+    { cutoff: 620, wind: 0.08, rain: 0 },
+    { cutoff: 540, wind: 0.06, rain: 0 },
+    { cutoff: 460, wind: 0.05, rain: 0 },
+    { cutoff: 520, wind: 0.05, rain: 0 },
+  ],
+  7: [
+    { cutoff: 380, wind: 0.16, rain: 0 },
+    { cutoff: 360, wind: 0.18, rain: 0 },
+    { cutoff: 320, wind: 0.16, rain: 0 },
+    { cutoff: 300, wind: 0.2, rain: 0 },
+    { cutoff: 280, wind: 0.18, rain: 0 },
+    { cutoff: 320, wind: 0.16, rain: 0 },
+    { cutoff: 360, wind: 0.14, rain: 0 },
+    { cutoff: 420, wind: 0.12, rain: 0 },
+  ],
+}
+
 export class WorldAudio {
   private ctx: AudioContext | null = null
   private master: GainNode | null = null
@@ -191,8 +246,14 @@ export class WorldAudio {
     const ctx = this.ctx
     const now = ctx.currentTime
     const time = glide ? 2.6 : 0.05
-    const root = ROOTS[this.mood]
-    const tone = act === 3 ? BABEL_TONES[Math.min(4, this.mood)] : TONES[this.mood]
+    const exodus = this.act >= 4 ? EXODUS_ROOTS[this.act] : null
+    const root = exodus ? exodus[this.mood] ?? ROOTS[this.mood] : ROOTS[this.mood]
+    const tone =
+      this.act === 3
+        ? BABEL_TONES[Math.min(4, this.mood)]
+        : this.act >= 4
+          ? EXODUS_TONES[this.act]?.[this.mood] ?? TONES[this.mood]
+          : TONES[this.mood]
 
     this.voices.forEach((voice) => {
       if (voice.ratio > 0) voice.osc.frequency.setTargetAtTime(root * voice.ratio, now, time)

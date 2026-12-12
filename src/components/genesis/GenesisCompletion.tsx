@@ -152,6 +152,9 @@ export function GenesisCompletion() {
             </button>
           ) : (
             <div className="gx-teaser__actions">
+              <a className="gx-btn gx-btn--gold" href="#exodus">
+                Enter the Book of Exodus
+              </a>
               <button type="button" className="gx-btn" onClick={() => setStep(0)}>
                 Begin the tease again
               </button>

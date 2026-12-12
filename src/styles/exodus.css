@@ -1,0 +1,2271 @@
+/* ============================================================
+   EXODUS — Part 05A
+   Moses: from Egypt to the burning bush (Exodus 1–6).
+   Built on the Part One tokens and the Joseph architecture.
+   Reuses the c-* classes; adds only what Exodus 1–6 needs.
+   ============================================================ */
+
+.exodus {
+  position: relative;
+}
+
+/* ---------- Stage ---------- */
+
+.exodus-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: #2d2a22;
+}
+
+.exodus-stage canvas {
+  display: block;
+}
+
+.exodus-stage[data-mode='explore'] canvas {
+  touch-action: none;
+}
+
+.exodus-stage__veil {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: #17150f;
+  opacity: 0;
+}
+
+.exodus__scroll {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Explore keeps the page height (and the visitor's place) instead of collapsing it. */
+.exodus[data-mode='explore'] .exodus__scroll {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* ---------- Chapters ---------- */
+
+.exodus-chapter {
+  position: relative;
+  height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 0 var(--gutter) clamp(8.5rem, 19vh, 11rem);
+  pointer-events: none;
+}
+
+.exodus-chapter::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(80% 60% at 50% 104%, rgba(12, 10, 6, 0.86) 0%, rgba(12, 10, 6, 0.44) 46%, transparent 76%),
+    linear-gradient(to top, rgba(12, 10, 6, 0.58) 0%, rgba(12, 10, 6, 0.2) 40%, transparent 74%);
+}
+
+.exodus-chapter[data-align='right'] {
+  justify-content: flex-end;
+}
+
+.exodus-chapter[data-align='center'] {
+  justify-content: center;
+  text-align: center;
+}
+
+.exodus-chapter__content {
+  position: relative;
+  width: min(37rem, 100%);
+  pointer-events: auto;
+}
+
+.exodus-chapter .day__eyebrow {
+  flex-wrap: wrap;
+  gap: 0.35rem 1.2rem;
+}
+
+.exodus-chapter[data-align='center'] .day__eyebrow {
+  justify-content: center;
+}
+
+/* The gate and title open over bright sky: a soft scrim keeps the words legible. */
+.exodus-chapter--gate::before,
+.exodus-chapter--title::before {
+  background:
+    radial-gradient(90% 70% at 50% 56%, rgba(10, 9, 6, 0.46) 0%, rgba(10, 9, 6, 0.24) 46%, transparent 76%),
+    linear-gradient(to top, rgba(12, 10, 6, 0.7) 0%, rgba(12, 10, 6, 0.26) 42%, transparent 74%);
+}
+
+.exodus-chapter .day__eyebrow,
+.exodus-chapter__subtitle,
+.exodus-chapter .day__quote p {
+  text-shadow: 0 1px 18px rgba(0, 0, 0, 0.55), 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+.exodus-chapter__title {
+  margin-top: 0.7rem;
+  font-family: var(--font-monument);
+  font-weight: 400;
+  font-size: clamp(1.7rem, 4.2vw, 3.5rem);
+  line-height: 1.06;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--white-heaven);
+  text-shadow: 0 2px 44px rgba(0, 0, 0, 0.6);
+  text-wrap: balance;
+}
+
+.exodus-chapter--gate .exodus-chapter__title,
+.exodus-chapter--title .exodus-chapter__title {
+  font-size: clamp(2rem, 6.1vw, 4.8rem);
+  letter-spacing: 0.07em;
+  line-height: 1;
+}
+
+.exodus-chapter--title .exodus-chapter__content {
+  width: min(46rem, 100%);
+}
+
+.exodus-chapter__subtitle {
+  margin-top: 1rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1rem, 1.8vw, 1.4rem);
+  line-height: 1.5;
+  color: rgba(255, 250, 238, 0.88);
+}
+
+.after-tag {
+  display: block;
+  margin-top: 0.7rem;
+  font-family: var(--font-label);
+  font-style: normal;
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 244, 220, 0.5);
+}
+
+.exodus-chapter .day__quote {
+  max-width: 32rem;
+}
+
+.exodus-chapter[data-align='center'] .day__quote {
+  margin-inline: auto;
+}
+
+.exodus-chapter__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  align-items: center;
+  margin-top: 1.8rem;
+}
+
+.exodus-chapter[data-align='center'] .exodus-chapter__actions {
+  justify-content: center;
+}
+
+.exodus-chapter__hint {
+  position: absolute;
+  right: var(--gutter);
+  top: 5.6rem;
+  bottom: auto;
+  margin: 0;
+  font-family: var(--font-label);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 246, 222, 0.42);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.exodus-chapter__hint::before {
+  content: '';
+  width: 2.2rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+.exodus-chapter[data-align='center'] .exodus-chapter__hint {
+  right: var(--gutter);
+  left: auto;
+  transform: none;
+}
+
+/* ---------- The three promises ---------- */
+
+.exodus-promises {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 1.4rem;
+  max-width: 34rem;
+}
+
+.exodus-chapter[data-align='center'] .exodus-promises {
+  margin-inline: auto;
+}
+
+.exodus-promises__item {
+  border: 1px solid rgba(255, 240, 210, 0.16);
+  background: rgba(14, 12, 8, 0.34);
+  backdrop-filter: blur(4px);
+  grid-column: span 1;
+}
+
+.exodus-promises__item[data-open='true'] {
+  grid-column: 1 / -1;
+  border-color: rgba(255, 230, 180, 0.42);
+}
+
+.exodus-promises__button {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  width: 100%;
+  padding: 0.6rem 0.7rem;
+  text-align: left;
+  font-family: var(--font-label);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 246, 226, 0.82);
+}
+
+.exodus-promises__num {
+  font-size: 0.52rem;
+  color: rgba(255, 234, 190, 0.5);
+}
+
+.exodus-promises__text {
+  margin: 0;
+  padding: 0 0.8rem 0.8rem;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: rgba(255, 248, 234, 0.78);
+}
+
+.exodus-promises__ref {
+  display: block;
+  margin-top: 0.4rem;
+  font-family: var(--font-label);
+  font-size: 0.56rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 238, 204, 0.48);
+}
+
+/* ---------- Closing ---------- */
+
+.exodus-closing {
+  margin-top: 2.4rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid rgba(255, 240, 210, 0.18);
+}
+
+.exodus-closing__kicker {
+  margin: 0;
+  font-family: var(--font-monument);
+  font-size: clamp(1.1rem, 2.4vw, 1.7rem);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #ffe6b4;
+}
+
+.exodus-closing__line {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-monument);
+  font-size: clamp(0.95rem, 1.9vw, 1.3rem);
+  letter-spacing: 0.12em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  color: rgba(255, 238, 204, 0.82);
+}
+
+.exodus-closing__title {
+  margin: 0.6rem 0 0.6rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.4vw, 1.7rem);
+  color: var(--white-heaven);
+}
+
+.exodus-closing__text {
+  max-width: 32rem;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: rgba(255, 248, 234, 0.72);
+}
+
+.exodus-closing__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  margin-top: 1rem;
+}
+
+.exodus-chapter[data-align='center'] .exodus-closing__text {
+  margin-inline: auto;
+}
+
+.exodus-chapter[data-align='center'] .exodus-closing__actions {
+  justify-content: center;
+}
+
+a.cta {
+  text-decoration: none;
+}
+
+/* ---------- Rail: thirteen movements ---------- */
+
+.exodus-rail {
+  gap: 0.1rem;
+}
+
+.exodus-rail .c-rail__item {
+  padding-inline: 0.25rem;
+}
+
+.exodus-rail .c-rail__label {
+  font-size: 0.52rem;
+  letter-spacing: 0.1em;
+}
+
+.exodus-rail .c-rail__num {
+  font-size: 0.52rem;
+}
+
+/* ---------- Panel ---------- */
+
+.exodus-panel {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.exodus-panel--wide {
+  width: min(66rem, 96vw);
+}
+
+.exodus-profile__line {
+  margin: 0.4rem 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1rem;
+  color: rgba(255, 246, 226, 0.75);
+}
+
+.exodus-profile__alt {
+  margin: 0.6rem 0 0;
+  font-size: 0.74rem;
+  color: rgba(255, 244, 222, 0.66);
+}
+
+.exodus-profile__alt .label {
+  margin-right: 0.4rem;
+}
+
+.exodus-profile__quote {
+  margin: 1.2rem 0;
+  padding-left: 1rem;
+  border-left: 1px solid rgba(255, 234, 190, 0.28);
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: rgba(255, 248, 232, 0.9);
+}
+
+.exodus-profile__quote cite {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.6rem;
+  font-style: normal;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 238, 204, 0.5);
+}
+
+.exodus-profile__sections {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.exodus-profile__section {
+  border-top: 1px solid rgba(255, 240, 210, 0.12);
+  padding: 0.7rem 0;
+}
+
+.exodus-profile__section summary {
+  cursor: pointer;
+  font-family: var(--font-label);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 242, 216, 0.85);
+  list-style: none;
+}
+
+.exodus-profile__section summary::-webkit-details-marker {
+  display: none;
+}
+
+.exodus-profile__section p {
+  margin: 0.6rem 0 0;
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: rgba(255, 248, 234, 0.74);
+}
+
+.exodus-profile__relations {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  color: rgba(255, 248, 234, 0.76);
+}
+
+.exodus-profile__relations strong {
+  font-weight: 400;
+  color: #ffe6b4;
+}
+
+.exodus-profile__relations span {
+  display: block;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 240, 210, 0.42);
+}
+
+.exodus-profile__events {
+  display: grid;
+  gap: 0.3rem;
+  margin-top: 0.4rem;
+}
+
+/* ---------- Timeline ---------- */
+
+.exodus-timeline {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.1rem;
+}
+
+.exodus-timeline button {
+  display: grid;
+  grid-template-columns: 2.4rem 1fr auto;
+  gap: 0.6rem;
+  align-items: baseline;
+  width: 100%;
+  padding: 0.5rem 0;
+  text-align: left;
+  border-top: 1px solid rgba(255, 240, 210, 0.1);
+  color: rgba(255, 248, 234, 0.72);
+  font-size: 0.82rem;
+}
+
+.exodus-timeline button:hover {
+  color: var(--white-heaven);
+}
+
+.exodus-timeline li[data-active='true'] .exodus-timeline__title {
+  color: #ffe6b4;
+}
+
+.exodus-timeline__num {
+  font-family: var(--font-label);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  color: rgba(255, 234, 190, 0.5);
+}
+
+.exodus-timeline__title {
+  font-family: var(--font-label);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.exodus-timeline__ref {
+  font-size: 0.66rem;
+  color: rgba(255, 240, 210, 0.42);
+}
+
+/* ---------- Family tree ---------- */
+
+.exodus-family__strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.1rem;
+  margin: 0.4rem 0 1rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid rgba(255, 240, 210, 0.12);
+}
+
+.exodus-family {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(14rem, 1fr);
+  gap: clamp(1rem, 2.4vw, 2rem);
+  align-items: start;
+}
+
+.exodus-family__frame {
+  border: 1px solid rgba(255, 238, 204, 0.18);
+  background: #8d7a58;
+  overflow: hidden;
+}
+
+.exodus-family__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 100 / 76;
+  user-select: none;
+}
+
+.exodus-family__node {
+  cursor: pointer;
+  outline: none;
+}
+
+.exodus-family__node:hover text,
+.exodus-family__node:focus-visible text {
+  fill: #fff6e0;
+}
+
+.exodus-family__legend {
+  margin: 0;
+  padding: 0.5rem 0.7rem;
+  font-family: var(--font-label);
+  font-size: 0.52rem;
+  letter-spacing: 0.08em;
+  color: rgba(30, 24, 14, 0.66);
+  background: rgba(255, 244, 214, 0.3);
+}
+
+.exodus-family__detail {
+  border-top: 1px solid rgba(255, 240, 210, 0.14);
+  padding-top: 0.8rem;
+}
+
+.exodus-family__title {
+  margin: 0.3rem 0 0.3rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.2vw, 1.7rem);
+  color: var(--white-heaven);
+}
+
+.exodus-family__title span {
+  display: block;
+  margin-top: 0.3rem;
+  font-family: var(--font-label);
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 240, 210, 0.45);
+}
+
+.exodus-family__ref {
+  margin: 0;
+  font-size: 0.7rem;
+  color: rgba(255, 240, 210, 0.55);
+}
+
+.exodus-family__body {
+  margin: 0.7rem 0 1rem;
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: rgba(255, 248, 234, 0.78);
+}
+
+.exodus-family__links {
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.exodus-family__edge-ref {
+  display: block;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 240, 210, 0.4);
+}
+
+.exodus-family__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  margin-top: 1rem;
+}
+
+.exodus-family__note {
+  margin: 1rem 0 0;
+  padding: 0.6rem 0.7rem;
+  border-left: 1px solid rgba(255, 222, 158, 0.35);
+  background: rgba(255, 236, 196, 0.04);
+  font-size: 0.74rem;
+  line-height: 1.55;
+  color: rgba(255, 242, 218, 0.66);
+}
+
+/* ---------- Journey map ---------- */
+
+.exodus-map {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(14rem, 1fr);
+  gap: clamp(1rem, 2.4vw, 2rem);
+  margin-top: 1rem;
+  align-items: start;
+}
+
+.exodus-map__frame {
+  position: relative;
+  border: 1px solid rgba(255, 238, 204, 0.18);
+  background: #8d7a58;
+  overflow: hidden;
+}
+
+.exodus-map__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 100 / 62;
+  touch-action: none;
+  user-select: none;
+}
+
+.exodus-map__marker {
+  cursor: pointer;
+  outline: none;
+}
+
+.exodus-map__marker:hover text,
+.exodus-map__marker:focus-visible text {
+  fill: #fff6e0;
+}
+
+.exodus-map__controls {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  display: flex;
+  gap: 0.3rem;
+}
+
+.exodus-map__controls .c-btn {
+  min-width: 2rem;
+  padding: 0.35rem 0.55rem;
+  font-size: 0.62rem;
+}
+
+.exodus-map__caption {
+  margin: 0;
+  padding: 0.45rem 0.7rem 0.55rem;
+  font-family: var(--font-label);
+  font-size: 0.52rem;
+  letter-spacing: 0.1em;
+  color: rgba(30, 24, 14, 0.72);
+  background: rgba(24, 20, 12, 0.08);
+  border-top: 1px solid rgba(30, 24, 14, 0.16);
+}
+
+.exodus-map__detail {
+  border-top: 1px solid rgba(255, 240, 210, 0.14);
+  padding-top: 0.8rem;
+}
+
+.exodus-map__title {
+  margin: 0.3rem 0 0.3rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.2vw, 1.7rem);
+  color: var(--white-heaven);
+}
+
+.exodus-map__douay,
+.exodus-map__region {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: rgba(255, 240, 210, 0.55);
+}
+
+.exodus-map__body {
+  margin: 0.8rem 0 0;
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: rgba(255, 248, 234, 0.78);
+}
+
+.exodus-map__note {
+  margin: 0.9rem 0;
+  padding: 0.6rem 0.7rem;
+  border-left: 1px solid rgba(255, 222, 158, 0.35);
+  background: rgba(255, 236, 196, 0.04);
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: rgba(255, 242, 218, 0.66);
+}
+
+.exodus-map__refs {
+  list-style: none;
+  margin: 0.3rem 0 0.9rem;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.9rem;
+  font-size: 0.72rem;
+  color: rgba(255, 244, 222, 0.66);
+}
+
+.exodus-map__characters {
+  margin: 0.3rem 0 0.9rem;
+  font-size: 0.78rem;
+  color: rgba(255, 244, 222, 0.7);
+  text-transform: capitalize;
+}
+
+.exodus-map__stories {
+  display: grid;
+  gap: 0.3rem;
+  margin-top: 0.4rem;
+}
+
+.exodus-map__journey {
+  list-style: none;
+  margin: 0.7rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.1rem;
+  max-height: 24rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.exodus-map__step {
+  display: flex;
+  gap: 0.7rem;
+  align-items: baseline;
+  width: 100%;
+  padding: 0.45rem 0.2rem;
+  text-align: left;
+  border-top: 1px solid rgba(255, 240, 210, 0.1);
+  color: rgba(255, 248, 234, 0.72);
+}
+
+.exodus-map__step:hover {
+  color: var(--white-heaven);
+}
+
+.exodus-map__step strong {
+  display: block;
+  font-family: var(--font-label);
+  font-size: 0.64rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.exodus-map__step em {
+  display: block;
+  margin-top: 0.15rem;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-style: italic;
+  color: rgba(255, 240, 210, 0.45);
+}
+
+.exodus-map__step-num {
+  font-family: var(--font-label);
+  font-size: 0.54rem;
+  color: rgba(255, 234, 190, 0.45);
+}
+
+.exodus-map__journey li[data-active='true'] .exodus-map__step {
+  color: #ffe6b4;
+}
+
+.exodus-map__now {
+  margin-top: 0.9rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid rgba(255, 230, 180, 0.22);
+  background: rgba(255, 236, 196, 0.05);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: rgba(255, 248, 232, 0.8);
+}
+
+.exodus-map__now p {
+  margin: 0 0 0.5rem;
+}
+
+.exodus-map__legend {
+  list-style: none;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  color: rgba(255, 244, 222, 0.62);
+}
+
+.exodus-map__legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.exodus-map__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+/* ---------- Explore ---------- */
+
+.exodus-explore {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.exodus-explore[data-hidden='true'] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.exodus-crosshair {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 26px;
+  height: 26px;
+  transform: translate(-50%, -50%);
+}
+
+.exodus-crosshair__dot,
+.exodus-crosshair__ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+
+.exodus-crosshair__dot {
+  width: 4px;
+  height: 4px;
+  background: rgba(255, 246, 226, 0.85);
+}
+
+.exodus-crosshair__ring {
+  width: 22px;
+  height: 22px;
+  border: 1px solid rgba(255, 246, 226, 0.28);
+}
+
+.exodus-hover {
+  position: absolute;
+  top: calc(50% + 2.6rem);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  margin: 0;
+  padding: 0.5rem 0.9rem;
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--white-heaven);
+  background: rgba(16, 14, 10, 0.55);
+  border: 1px solid rgba(255, 240, 210, 0.16);
+  backdrop-filter: blur(6px);
+}
+
+.exodus-hover span {
+  font-size: 0.52rem;
+  letter-spacing: 0.2em;
+  color: rgba(255, 238, 204, 0.55);
+}
+
+.exodus-explore__hint {
+  position: absolute;
+  left: 50%;
+  bottom: 6.4rem;
+  transform: translateX(-50%);
+  margin: 0;
+  font-family: var(--font-label);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 246, 222, 0.42);
+  text-align: center;
+}
+
+.exodus-explore__actions {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  pointer-events: auto;
+}
+
+.exodus-pad {
+  position: absolute;
+  left: var(--gutter);
+  bottom: 2rem;
+  width: 132px;
+  height: 132px;
+  display: none;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 0.2rem;
+  pointer-events: auto;
+}
+
+.exodus-pad__btn {
+  border: 1px solid rgba(255, 240, 210, 0.2);
+  background: rgba(16, 14, 10, 0.45);
+  color: rgba(255, 246, 226, 0.8);
+  font-size: 0.95rem;
+  border-radius: 4px;
+  backdrop-filter: blur(4px);
+}
+
+.exodus-pad__btn--up {
+  grid-area: 1 / 2;
+}
+.exodus-pad__btn--left {
+  grid-area: 2 / 1;
+}
+.exodus-pad__btn--down {
+  grid-area: 3 / 2;
+}
+.exodus-pad__btn--right {
+  grid-area: 2 / 3;
+}
+
+@media (pointer: coarse) {
+  .exodus-pad {
+    display: grid;
+  }
+  .exodus-explore__hint {
+    display: none;
+  }
+}
+
+/* ---------- Tutorial ---------- */
+
+.exodus-tutorial {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--gutter);
+  background: rgba(10, 9, 6, 0.6);
+  backdrop-filter: blur(6px);
+}
+
+.exodus-tutorial__panel {
+  width: min(34rem, 100%);
+  padding: clamp(1.5rem, 4vw, 2.6rem);
+  background: rgba(18, 16, 12, 0.94);
+  border: 1px solid rgba(255, 240, 210, 0.14);
+}
+
+.exodus-tutorial__title {
+  margin: 0.5rem 0 1.4rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  color: var(--white-heaven);
+}
+
+.exodus-tutorial__list {
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+}
+
+.exodus-tutorial__list li {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+}
+
+.exodus-tutorial__num {
+  font-family: var(--font-label);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  color: rgba(255, 234, 190, 0.5);
+  padding-top: 0.2rem;
+}
+
+.exodus-tutorial__list strong {
+  display: block;
+  font-family: var(--font-label);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 242, 214, 0.9);
+}
+
+.exodus-tutorial__list p {
+  margin: 0.25rem 0 0;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: rgba(255, 248, 234, 0.72);
+}
+
+.exodus-tutorial__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.4rem;
+  margin-top: 1.8rem;
+}
+
+/* ---------- Discovery ---------- */
+
+.exodus-discovery {
+  z-index: 20;
+}
+
+.exodus-discovery__verse {
+  margin: 0.8rem 0;
+  padding-left: 0.8rem;
+  border-left: 1px solid rgba(255, 234, 190, 0.28);
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: rgba(255, 248, 232, 0.88);
+}
+
+.exodus-discovery__verse cite {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.56rem;
+  font-style: normal;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 238, 204, 0.5);
+}
+
+.exodus-discovery__ccc {
+  margin: 0.8rem 0 0;
+  font-family: var(--font-label);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 234, 190, 0.55);
+}
+
+/* ---------- Reading extras ---------- */
+
+.exodus-reading__acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem 1.3rem;
+  margin-top: 1.4rem;
+  line-height: 1.2;
+}
+
+.exodus-reading__table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  color: rgba(255, 248, 234, 0.78);
+}
+
+.exodus-reading__table caption {
+  caption-side: bottom;
+  padding-top: 0.7rem;
+  text-align: left;
+  font-size: 0.72rem;
+  color: rgba(255, 240, 210, 0.5);
+}
+
+.exodus-reading__table th,
+.exodus-reading__table td {
+  padding: 0.45rem 0.6rem;
+  border-bottom: 1px solid rgba(255, 240, 210, 0.12);
+  text-align: left;
+}
+
+.exodus-reading__table thead th {
+  font-family: var(--font-label);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 240, 210, 0.5);
+}
+
+.exodus-reading__table tbody th {
+  font-weight: 400;
+  color: #ffe6b4;
+}
+
+.exodus-reading__profile + .exodus-reading__profile {
+  margin-top: 1.6rem;
+}
+
+.exodus-reading__relations {
+  margin: 0.6rem 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: rgba(255, 248, 234, 0.72);
+}
+
+/* ---------- Cinematic mode ---------- */
+
+.exodus[data-chrome='false'] .c-nav,
+.exodus[data-chrome='false'] .c-rail,
+.exodus[data-chrome='false'] .c-progress {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* A panel is a page: the story chrome waits behind it rather than showing
+   through the uncovered edge of a wide panel. */
+.exodus[data-panel]:not([data-panel='none']) .c-nav,
+.exodus[data-panel]:not([data-panel='none']) .c-rail,
+.exodus[data-panel]:not([data-panel='none']) .c-progress {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Long prose in a wide panel keeps a readable measure. Maps, trees and the
+   journey stay full width. */
+.exodus-panel--wide .c-panel__body,
+.exodus-panel--wide .c-panel__note,
+.exodus-panel--wide .exodus-name__stage {
+  max-width: 60ch;
+}
+
+.exodus-panel--wide .exodus-name__stage {
+  margin-inline: auto;
+}
+
+/* The story column waits behind the panel; the world stays as a quiet
+   preview in the uncovered edge. */
+.exodus[data-panel]:not([data-panel='none']) .exodus__scroll {
+  opacity: 0;
+}
+
+.exodus__scroll {
+  transition: opacity 300ms var(--ease-cinematic);
+}
+
+.exodus-panel--wide .exodus-name__glyph {
+  max-width: 60rem;
+}
+
+/* ---------- Narrow screens ---------- */
+
+@media (max-width: 900px) {
+  .exodus-chapter {
+    padding-bottom: clamp(9rem, 20vh, 12rem);
+  }
+
+  /* The footer is taller than in Part Four: give it its own ground. */
+  .exodus .c-progress {
+    padding-top: 1.4rem;
+    background: linear-gradient(to top, rgba(8, 7, 4, 0.98) 0%, rgba(8, 7, 4, 0.94) 82%, rgba(8, 7, 4, 0.55) 100%);
+    backdrop-filter: blur(3px);
+  }
+
+  .exodus .c-progress__links {
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+  }
+
+  .exodus .c-progress__controls {
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .exodus .c-progress__links .c-link {
+    white-space: nowrap;
+  }
+
+  .exodus-chapter__hint {
+    display: none;
+  }
+
+  .exodus-promises {
+    grid-template-columns: 1fr;
+  }
+
+  .exodus-panel--wide {
+    width: min(34rem, 96vw);
+  }
+
+  .exodus-family,
+  .exodus-map {
+    grid-template-columns: 1fr;
+  }
+
+  .exodus-map__caption {
+    display: none;
+  }
+
+  .exodus-explore__actions {
+    left: var(--gutter);
+    right: auto;
+    bottom: 1.2rem;
+    max-width: 62%;
+  }
+
+  .exodus-pad {
+    left: auto;
+    right: var(--gutter);
+    bottom: 1.2rem;
+  }
+}
+
+@media (max-width: 620px) {
+  /* Two rows, not a hidden swipe strip: every mode stays visible and reachable. */
+  .exodus-nav {
+    flex-wrap: wrap;
+    gap: 0.45rem 0.6rem;
+  }
+
+  .exodus-nav .c-nav__mark {
+    flex: 1 1 auto;
+    max-width: none;
+  }
+
+  .exodus-nav .c-nav__mark-title {
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+  }
+
+  .exodus-nav .c-nav__mark-sub {
+    display: block;
+    font-size: 0.46rem;
+    letter-spacing: 0.2em;
+  }
+
+  .exodus-nav .c-nav__modes {
+    flex: 1 0 100%;
+    min-width: 0;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    overflow-x: visible;
+    padding-bottom: 0;
+  }
+
+  .exodus-nav .c-nav__modes .c-btn {
+    flex: 0 0 auto;
+  }
+
+  /* The sound panel sits under the taller two-row header. */
+  .exodus-nav ~ .c-sound {
+    top: 8rem;
+  }
+
+  .exodus-rail .c-rail__label {
+    display: none;
+  }
+
+  .exodus-rail .c-rail__item {
+    padding-inline: 0.15rem;
+  }
+
+  .exodus-map__journey {
+    max-height: none;
+  }
+}
+
+/* ============================================================
+   PART SIX ADDITIONS - the twelve sons, as Genesis lists them
+   ============================================================ */
+
+.exodus-tribes {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
+  gap: 1.6rem;
+  margin-top: 1.2rem;
+}
+
+.exodus-tribes__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-content: start;
+}
+
+.exodus-tribes__group {
+  border: 1px solid rgba(255, 240, 210, 0.12);
+  background: rgba(14, 12, 8, 0.3);
+  padding: 0.7rem 0.75rem 0.8rem;
+}
+
+.exodus-tribes__mother {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid rgba(255, 240, 210, 0.1);
+}
+
+.exodus-tribes__mother h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 400;
+  color: rgba(255, 246, 226, 0.92);
+}
+
+.exodus-tribes__mother p {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-label);
+  font-size: 0.5rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 240, 210, 0.45);
+}
+
+.exodus-tribes__count {
+  font-family: var(--font-monument);
+  font-size: 0.66rem;
+  color: rgba(255, 234, 190, 0.55);
+}
+
+.exodus-tribes__list {
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0;
+}
+
+.exodus-tribes__item {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.4rem;
+  width: 100%;
+  padding: 0.32rem 0.2rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 240, 210, 0.06);
+  color: rgba(255, 246, 226, 0.8);
+  transition: color 220ms var(--ease-cinematic), background-color 220ms var(--ease-cinematic);
+}
+
+.exodus-tribes__item:hover,
+.exodus-tribes__item[data-active='true'] {
+  background: rgba(255, 230, 180, 0.06);
+  color: #fff6e0;
+}
+
+.exodus-tribes__order {
+  font-family: var(--font-label);
+  font-size: 0.5rem;
+  letter-spacing: 0.1em;
+  color: rgba(255, 234, 190, 0.45);
+}
+
+.exodus-tribes__name {
+  font-family: var(--font-label);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.exodus-tribes__douay {
+  font-family: var(--font-label);
+  font-size: 0.48rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 240, 210, 0.35);
+}
+
+.exodus-tribes__detail {
+  border-left: 1px solid rgba(255, 234, 190, 0.16);
+  padding-left: 1.2rem;
+}
+
+.exodus-tribes__title {
+  margin: 0.3rem 0 0.2rem;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 400;
+  color: #fff4d8;
+}
+
+.exodus-tribes__douay-line {
+  margin: 0;
+  font-family: var(--font-label);
+  font-size: 0.55rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 240, 210, 0.5);
+}
+
+.exodus-tribes__meaning {
+  margin: 1rem 0 0.8rem;
+  padding-left: 0.8rem;
+  border-left: 1px solid rgba(255, 234, 190, 0.28);
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  line-height: 1.5;
+  color: rgba(255, 248, 232, 0.9);
+}
+
+.exodus-tribes__note {
+  margin: 0 0 1rem;
+  font-size: 0.84rem;
+  line-height: 1.65;
+  color: rgba(255, 248, 234, 0.76);
+}
+
+.exodus-tribes__blessing {
+  margin: 0.3rem 0 1rem;
+  font-family: var(--font-label);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: rgba(255, 238, 204, 0.75);
+}
+
+.exodus-tribes__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  align-items: flex-start;
+}
+
+.exodus-tribes__policy {
+  margin: 1.2rem 0 0;
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(255, 240, 210, 0.1);
+  font-size: 0.66rem;
+  line-height: 1.6;
+  color: rgba(255, 240, 210, 0.42);
+}
+
+@media (max-width: 900px) {
+  .exodus-tribes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .exodus-tribes__detail {
+    border-left: 0;
+    border-top: 1px solid rgba(255, 234, 190, 0.16);
+    padding-left: 0;
+    padding-top: 1.1rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .exodus-tribes__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ============================================================ */
+/* Joseph — structures specific to Genesis 37–50               */
+/* ============================================================ */
+
+/* ---------- Family tree, drawn as rows ---------- */
+
+.exodus-family {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.exodus-family__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.1rem;
+  margin: 0 0 1rem;
+  padding: 0 0 0.75rem;
+  border-bottom: 1px solid rgba(255, 240, 210, 0.12);
+  background: none;
+  color: rgba(255, 240, 210, 0.58);
+}
+
+.exodus-family__legend span::before {
+  content: '';
+  display: inline-block;
+  width: 0.42rem;
+  height: 0.42rem;
+  margin-right: 0.4rem;
+  border-radius: 50%;
+  vertical-align: 0.06rem;
+  background: #e9d7ae;
+}
+
+.exodus-family__legend span[data-kind='inferred']::before {
+  background: #c9a878;
+}
+
+.exodus-family__legend span[data-kind='traditional']::before {
+  background: #9fb0b4;
+}
+
+.exodus-family__rows {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.exodus-family__row {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.exodus-family__gen {
+  margin: 0;
+  font-family: var(--font-label);
+  font-size: 0.56rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 226, 168, 0.62);
+}
+
+.exodus-family__nodes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.exodus-family__node {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.12rem;
+  padding: 0.45rem 0.72rem;
+  border: 1px solid rgba(255, 238, 204, 0.2);
+  background: rgba(255, 244, 214, 0.04);
+  color: rgba(255, 248, 234, 0.86);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.exodus-family__node:hover,
+.exodus-family__node:focus-visible {
+  border-color: rgba(255, 226, 168, 0.5);
+  background: rgba(255, 244, 214, 0.1);
+}
+
+.exodus-family__node[data-emphasis='true'] {
+  border-color: rgba(255, 226, 168, 0.52);
+}
+
+.exodus-family__node[data-selected='true'] {
+  background: #e9d7ae;
+  border-color: #e9d7ae;
+  color: #241d12;
+}
+
+.exodus-family__node[data-sex='female'] .exodus-family__name {
+  font-style: italic;
+}
+
+.exodus-family__douay {
+  font-family: var(--font-label);
+  font-size: 0.52rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 240, 210, 0.42);
+}
+
+.exodus-family__node[data-selected='true'] .exodus-family__douay {
+  color: rgba(36, 29, 18, 0.62);
+}
+
+.exodus-family__meta {
+  margin: 0.2rem 0 0.6rem;
+  font-family: var(--font-label);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 240, 210, 0.5);
+}
+
+.exodus-family__bonds {
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.1rem;
+}
+
+.exodus-family__bonds li {
+  display: grid;
+  gap: 0.15rem;
+  justify-items: start;
+  padding: 0.42rem 0;
+  border-bottom: 1px solid rgba(255, 240, 210, 0.1);
+}
+
+.exodus-family__bonds span {
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  color: rgba(255, 240, 210, 0.45);
+}
+
+.exodus-family__narrative {
+  margin-top: 1.4rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 240, 210, 0.14);
+}
+
+.exodus-family__narrative ul {
+  list-style: none;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.exodus-family__narrative li {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: rgba(255, 248, 234, 0.76);
+}
+
+.exodus-family__narrative li span {
+  display: block;
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 240, 210, 0.42);
+}
+
+/* ---------- Journey map ---------- */
+
+.exodus-journey {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(14rem, 1fr);
+  gap: clamp(1rem, 2.4vw, 2rem);
+  margin-top: 1rem;
+  align-items: start;
+}
+
+.exodus-journey__map {
+  grid-column: 1 / -1;
+  border: 1px solid rgba(255, 238, 204, 0.18);
+  background: #10161a;
+  overflow: hidden;
+}
+
+.exodus-journey__map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 100 / 72;
+  user-select: none;
+}
+
+.exodus-journey__sea {
+  fill: rgba(255, 240, 210, 0.26);
+  font-family: var(--font-label);
+  font-size: 2.6px;
+  letter-spacing: 0.16em;
+}
+
+.exodus-journey__label {
+  fill: rgba(255, 244, 220, 0.6);
+  font-family: var(--font-label);
+  font-size: 2.05px;
+  letter-spacing: 0.04em;
+}
+
+.exodus-journey__label[data-active='true'] {
+  fill: #fff2d4;
+}
+
+.exodus-journey__num {
+  fill: rgba(255, 226, 168, 0.85);
+  font-family: var(--font-label);
+  font-size: 1.85px;
+  letter-spacing: 0.04em;
+}
+
+.exodus-journey__legend {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  font-family: var(--font-label);
+  font-size: 0.52rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 240, 210, 0.5);
+}
+
+.exodus-journey__legend i {
+  display: inline-block;
+  width: 0.46rem;
+  height: 0.46rem;
+  margin-right: 0.4rem;
+  border-radius: 50%;
+  vertical-align: 0.04rem;
+}
+
+.exodus-journey__steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.32rem;
+}
+
+.exodus-journey__step {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  padding: 0.34rem 0.55rem;
+  border: 1px solid rgba(255, 238, 204, 0.16);
+  background: rgba(255, 244, 214, 0.03);
+  color: rgba(255, 248, 234, 0.78);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+.exodus-journey__step span {
+  font-family: var(--font-label);
+  font-size: 0.5rem;
+  letter-spacing: 0.12em;
+  color: rgba(255, 226, 168, 0.7);
+}
+
+.exodus-journey__step:hover,
+.exodus-journey__step:focus-visible {
+  border-color: rgba(255, 226, 168, 0.48);
+}
+
+.exodus-journey__step[data-active='true'] {
+  background: #e9d7ae;
+  border-color: #e9d7ae;
+  color: #241d12;
+}
+
+.exodus-journey__step[data-active='true'] span {
+  color: rgba(36, 29, 18, 0.68);
+}
+
+.exodus-journey__detail {
+  padding-top: 0.6rem;
+  border-top: 1px solid rgba(255, 240, 210, 0.14);
+}
+
+.exodus-journey__detail h3 {
+  margin: 0.25rem 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  color: var(--white-heaven);
+}
+
+.exodus-journey__ref {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-label);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 240, 210, 0.48);
+}
+
+.exodus-journey__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  margin-top: 0.7rem;
+}
+
+/* ---------- Tribes and genealogy ---------- */
+
+.exodus-tribes__mothers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: 0.6rem;
+  margin: 0.3rem 0 1.1rem;
+}
+
+.exodus-tribes__mothers div {
+  padding-left: 0.6rem;
+  border-left: 1px solid rgba(255, 226, 168, 0.32);
+}
+
+.exodus-tribes__mothers strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: rgba(255, 244, 220, 0.9);
+}
+
+.exodus-tribes__mothers span {
+  font-family: var(--font-label);
+  font-size: 0.52rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 240, 210, 0.46);
+}
+
+.exodus-tribes__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.1rem;
+}
+
+.exodus-tribes__list > li {
+  border-bottom: 1px solid rgba(255, 240, 210, 0.1);
+}
+
+.exodus-tribes__head {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 2rem minmax(4rem, 1fr) auto minmax(4rem, auto);
+  gap: 0.6rem;
+  align-items: baseline;
+  padding: 0.55rem 0.1rem;
+  border: 0;
+  background: none;
+  color: rgba(255, 248, 234, 0.84);
+  text-align: left;
+  cursor: pointer;
+}
+
+.exodus-tribes__head:hover,
+.exodus-tribes__head:focus-visible {
+  color: #fff2d4;
+}
+
+.exodus-tribes__num {
+  font-family: var(--font-label);
+  font-size: 0.55rem;
+  letter-spacing: 0.12em;
+  color: rgba(255, 226, 168, 0.66);
+}
+
+.exodus-tribes__name {
+  font-family: var(--font-display);
+  font-size: 1rem;
+}
+
+.exodus-tribes__douay {
+  font-family: var(--font-label);
+  font-size: 0.54rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 240, 210, 0.42);
+}
+
+.exodus-tribes__mother {
+  justify-self: end;
+  font-family: var(--font-label);
+  font-size: 0.54rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 240, 210, 0.5);
+}
+
+.exodus-tribes__list li[data-exodus='true'] .exodus-tribes__name {
+  color: #ffe2a8;
+}
+
+.exodus-tribes__body {
+  padding: 0.1rem 0.1rem 0.9rem 2.6rem;
+}
+
+.exodus-tribes__body p {
+  margin: 0 0 0.4rem;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: rgba(255, 248, 234, 0.76);
+}
+
+.exodus-tribes__meaning {
+  font-style: italic;
+  color: rgba(255, 240, 210, 0.62);
+}
+
+.exodus-tribes__treatment {
+  margin-top: 1.2rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(255, 240, 210, 0.14);
+}
+
+.exodus-tribes__treatment p {
+  margin: 0 0 0.6rem;
+  font-size: 0.8rem;
+  line-height: 1.62;
+  color: rgba(255, 248, 234, 0.74);
+}
+
+.exodus-genealogy__short {
+  margin-top: 1.2rem;
+  padding: 0.75rem 0.85rem;
+  border-left: 1px solid rgba(255, 222, 158, 0.35);
+  background: rgba(255, 236, 196, 0.04);
+}
+
+.exodus-genealogy__short p {
+  margin: 0.3rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: rgba(255, 248, 234, 0.74);
+}
+
+.exodus-genealogy__line {
+  list-style: none;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.1rem;
+}
+
+.exodus-genealogy__line li {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: 0.7rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid rgba(255, 240, 210, 0.1);
+}
+
+.exodus-genealogy__line li[data-kind='christ'] {
+  border-bottom: 0;
+}
+
+.exodus-genealogy__index {
+  font-family: var(--font-label);
+  font-size: 0.55rem;
+  letter-spacing: 0.12em;
+  color: rgba(255, 226, 168, 0.66);
+}
+
+.exodus-genealogy__line h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 400;
+  color: rgba(255, 244, 220, 0.92);
+}
+
+.exodus-genealogy__douay {
+  font-family: var(--font-label);
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 240, 210, 0.42);
+}
+
+.exodus-genealogy__ref {
+  margin: 0.15rem 0 0.3rem;
+  font-family: var(--font-label);
+  font-size: 0.54rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 240, 210, 0.46);
+}
+
+.exodus-genealogy__line p {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: rgba(255, 248, 234, 0.74);
+}
+
+@media (max-width: 900px) {
+  .exodus-journey {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .exodus-tribes__head {
+    grid-template-columns: 1.6rem minmax(0, 1fr) auto;
+  }
+
+  .exodus-tribes__mother {
+    display: none;
+  }
+}
+
+@media (max-width: 620px) {
+  .exodus-tribes__head {
+    gap: 0.4rem;
+  }
+
+  .exodus-tribes__douay {
+    display: none;
+  }
+
+  .exodus-family__node {
+    padding: 0.4rem 0.55rem;
+  }
+}
+
+/* ---------- The opening: generations pass ---------- */
+
+.exodus-opening {
+  margin-top: 0.6rem;
+  max-width: 40rem;
+}
+
+.exodus-opening__kicker {
+  margin: 0 0 0.9rem;
+  font-family: var(--font-label);
+  font-size: 0.62rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255, 234, 190, 0.62);
+}
+
+.exodus-opening__line {
+  margin: 0;
+  font-family: var(--font-monument);
+  font-size: clamp(0.8rem, 1.7vw, 1.05rem);
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: rgba(255, 246, 226, 0.8);
+  animation: exodus-open-line 1.1s both;
+  animation-delay: calc(var(--i, 0) * 0.35s);
+}
+
+.exodus-opening__title {
+  margin: 1.1rem 0 0.4rem;
+  font-family: var(--font-monument);
+  font-size: clamp(2.6rem, 8vw, 5.6rem);
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  line-height: 0.95;
+  color: var(--white-heaven);
+  text-shadow: 0 0 60px rgba(255, 214, 150, 0.34), 0 4px 40px rgba(0, 0, 0, 0.6);
+}
+
+.exodus-opening__tail {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(0.95rem, 1.8vw, 1.25rem);
+  color: rgba(255, 244, 220, 0.8);
+}
+
+.exodus-opening__note {
+  margin: 1rem 0 0;
+  font-family: var(--font-label);
+  font-size: 0.54rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 240, 210, 0.42);
+}
+
+@keyframes exodus-open-line {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exodus-opening__line {
+    animation: none;
+  }
+}
+
+/* ---------- The divine Name ---------- */
+
+.exodus-name {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.exodus-name__glyph {
+  position: relative;
+  display: grid;
+  place-items: center;
+  gap: 0.6rem;
+  padding: clamp(1.6rem, 4vw, 2.6rem) 1rem;
+  border: 1px solid rgba(255, 226, 168, 0.2);
+  background:
+    radial-gradient(70% 80% at 50% 30%, rgba(255, 198, 110, 0.14) 0%, transparent 70%),
+    rgba(10, 9, 6, 0.36);
+  overflow: hidden;
+}
+
+.exodus-name__letters {
+  font-family: var(--font-monument);
+  font-size: clamp(2.4rem, 7vw, 4.6rem);
+  letter-spacing: 0.3em;
+  line-height: 1;
+  color: #ffe2ac;
+  text-shadow: 0 0 48px rgba(255, 190, 110, 0.5), 0 0 120px rgba(255, 170, 80, 0.28);
+}
+
+.exodus-name__english {
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 2.2vw, 1.5rem);
+  font-style: italic;
+  letter-spacing: 0.14em;
+  color: rgba(255, 246, 226, 0.88);
+}
+
+.exodus-name__caption {
+  margin: 0;
+  max-width: 34rem;
+  text-align: center;
+  font-family: var(--font-label);
+  font-size: 0.56rem;
+  line-height: 1.7;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 240, 210, 0.48);
+}
+
+.exodus-name__stage {
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 240, 210, 0.12);
+}
+
+.exodus-name__stage:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.exodus-name__title {
+  margin: 0.3rem 0 0.6rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+  font-weight: 400;
+  color: rgba(255, 244, 220, 0.94);
+}
+
+.exodus-name__stage p {
+  margin: 0 0 0.7rem;
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: rgba(255, 248, 234, 0.78);
+}
+
+.exodus-name__quote {
+  margin: 0.8rem 0;
+  padding: 0.8rem 1rem;
+  border-left: 2px solid rgba(255, 198, 110, 0.5);
+  background: rgba(255, 214, 150, 0.05);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  line-height: 1.7;
+  color: rgba(255, 246, 226, 0.9);
+}
+
+.exodus-name__quote cite {
+  display: block;
+  margin-top: 0.5rem;
+  font-family: var(--font-label);
+  font-style: normal;
+  font-size: 0.54rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 240, 210, 0.48);
+}
+
+/* ---------- Themes and the reading view ---------- */
+
+.exodus-themes {
+  list-style: none;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.exodus-themes li {
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(255, 240, 210, 0.1);
+}
+
+.exodus-themes li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.exodus-themes strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 400;
+  color: rgba(255, 244, 220, 0.92);
+}
+
+.exodus-themes p {
+  margin: 0.3rem 0;
+  font-size: 0.84rem;
+  line-height: 1.65;
+  color: rgba(255, 248, 234, 0.74);
+}
+
+.exodus-themes span {
+  font-family: var(--font-label);
+  font-size: 0.54rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 238, 204, 0.46);
+}
+
+.exodus-reading__name {
+  margin-top: 1.2rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 240, 210, 0.12);
+}
+
+.exodus-reading__name h3 {
+  margin: 0.3rem 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: rgba(255, 244, 220, 0.92);
+}
+
+.exodus-reading__acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  margin-top: 1rem;
+}
+
+@media (max-width: 620px) {
+  .exodus-opening__title {
+    letter-spacing: 0.1em;
+  }
+
+  .exodus-name__letters {
+    letter-spacing: 0.2em;
+  }
+}

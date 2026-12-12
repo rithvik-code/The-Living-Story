@@ -18,6 +18,7 @@ import { AfterEdenExperience } from './components/afterEden/AfterEdenExperience'
 import { AbrahamExperience } from './components/abraham/AbrahamExperience'
 import { JacobExperience } from './components/jacob/JacobExperience'
 import { JosephExperience } from './components/joseph/JosephExperience'
+import { ExodusExperience } from './components/exodus/ExodusExperience'
 import { GenesisIndexExperience } from './components/genesis/GenesisIndexExperience'
 
 /**
@@ -103,6 +104,10 @@ export default function App() {
 
   if (route === 'joseph') {
     return <JosephExperience />
+  }
+
+  if (route === 'exodus' || route === 'moses') {
+    return <ExodusExperience />
   }
 
   if (route === 'genesis-complete' || route.startsWith('genesis-complete/')) {
